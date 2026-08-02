@@ -10,9 +10,11 @@ Original file is located at
 import urllib.request, gzip, numpy as np, pandas as pd
 from collections import defaultdict
 from sklearn.decomposition import NMF
-from sklearn.metrics import roc_auc_score, average_precision_score
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
+from datasets.loader import build_dept_networks
+from datasets.splitter import train_test_split_graph
+from evaluation.metrics import evaluate
 from datasets.loader import build_dept_networks
 from datasets.splitter import train_test_split_graph
 
@@ -72,18 +74,6 @@ def gram_matching_transfer(U, G_new, eps=1e-10):
     G_new_sqrt = vecs_new @ np.diag(np.sqrt(vals_new)) @ vecs_new.T
     U_new = U @ (G_inv_sqrt @ G_new_sqrt)
     return np.maximum(U_new, 0)
-
-def evaluate(A_full, test_edges, scores, seed=0):
-    rng = np.random.default_rng(seed)
-    pos = [scores[u, v] for u, v in test_edges]
-    neg = []
-    while len(neg) < len(pos):
-        u, v = rng.integers(0, A_full.shape[0], size=2)
-        if u != v and A_full[u, v] == 0:
-            neg.append(scores[u, v])
-    y_true  = [1]*len(pos) + [0]*len(neg)
-    y_score = pos + neg
-    return roc_auc_score(y_true, y_score), average_precision_score(y_true, y_score)
 
 def structural_community_fingerprint(G, U, A):
     """

@@ -12,10 +12,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import urllib.request
 from sklearn.decomposition import NMF
-from sklearn.metrics import roc_auc_score, average_precision_score
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
 from datasets.splitter import train_test_split_graph
+from evaluation.metrics import evaluate
 
 def fit_nmf(A, k=8, seed=42):
     model = NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=1000)
@@ -37,17 +37,6 @@ def gram_matching_transfer(U, G_new, eps=1e-10):
     vals_new = np.maximum(vals_new, 0)
     G_new_sqrt = vecs_new @ np.diag(np.sqrt(vals_new)) @ vecs_new.T
     return np.maximum(U @ (G_inv_sqrt @ G_new_sqrt), 0)
-
-def evaluate(A_full, test_edges, scores, seed=0):
-    rng = np.random.default_rng(seed)
-    pos = [scores[u, v] for u, v in test_edges]
-    neg = []
-    while len(neg) < len(pos):
-        u, v = rng.integers(0, A_full.shape[0], size=2)
-        if u != v and A_full[u, v] == 0:
-            neg.append(scores[u, v])
-    return roc_auc_score([1]*len(pos)+[0]*len(neg), pos+neg), \
-           average_precision_score([1]*len(pos)+[0]*len(neg), pos+neg)
 
 def run_on_layers(layers, layer_names, seed, alpha=0.25, k=8):
     rng = np.random.default_rng(seed)

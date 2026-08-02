@@ -11,9 +11,11 @@ import numpy as np, pandas as pd, matplotlib.pyplot as plt
 import urllib.request, gzip
 from collections import defaultdict
 from sklearn.decomposition import NMF
-from sklearn.metrics import roc_auc_score, average_precision_score
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
+from datasets.splitter import train_test_split_graph
+from datasets.loader import build_dept_networks
+from evaluation.metrics import evaluate
 from datasets.splitter import train_test_split_graph
 from datasets.loader import build_dept_networks
 
@@ -27,15 +29,6 @@ def gram_matching_transfer(U, G_new, eps=1e-10):
     vn,Vn = np.linalg.eigh(G_new); vn=np.maximum(vn,0)
     Gns = Vn@np.diag(np.sqrt(vn))@Vn.T
     return np.maximum(U@(Gis@Gns), 0)
-
-def evaluate(A_full, te, scores, seed=0):
-    rng=np.random.default_rng(seed)
-    pos=[scores[u,v] for u,v in te]; neg=[]
-    while len(neg)<len(pos):
-        u,v=rng.integers(0,A_full.shape[0],size=2)
-        if u!=v and A_full[u,v]==0: neg.append(scores[u,v])
-    yt=[1]*len(pos)+[0]*len(neg); ys=pos+neg
-    return roc_auc_score(yt,ys), average_precision_score(yt,ys)
 
 def reliability_weight(A_train, U):
     err = np.linalg.norm(A_train - U@U.T,'fro')/(np.linalg.norm(A_train,'fro')+1e-10)

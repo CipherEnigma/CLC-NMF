@@ -9,15 +9,15 @@ Original file is located at
 
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 import urllib.request, zipfile, io
-from sklearn.decomposition import NMF
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
 from datasets.splitter import train_test_split_graph
 from datasets.loader import load_comune_multiplex
 from evaluation.metrics import evaluate
-
-def fit_nmf(A, k=6, seed=42):
-    return NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=1000).fit_transform(A)
+from methods.standard_nmf import fit_nmf
+from methods.cn import score_common_neighbors
+from methods.jaccard import score_jaccard
+from methods.aa import score_adamic_adar
 
 def gram_matching_transfer(U, G_new, eps=1e-10):
     G=U.T@U
@@ -279,24 +279,6 @@ for ax,(title,d) in zip(axes, data.items()):
 plt.suptitle("Validation-Gated CLC-NMF (40 seeds, *** p<0.001)", fontsize=12)
 plt.tight_layout(); plt.savefig("main_results.png",dpi=200,bbox_inches="tight"); plt.show()
 print("Saved: main_results.png")
-
-def score_common_neighbors(A):
-    """CN score matrix: number of shared neighbors for each pair."""
-    return A @ A
-
-def score_jaccard(A):
-    """Jaccard: |N(u)∩N(v)| / |N(u)∪N(v)|."""
-    inter = A @ A
-    deg = A.sum(axis=1)
-    union = deg[:,None] + deg[None,:] - inter
-    return inter / (union + 1e-10)
-
-def score_adamic_adar(A):
-    """Adamic-Adar: sum over common neighbors of 1/log(degree)."""
-    deg = A.sum(axis=1)
-    w = 1.0 / (np.log(deg + 1e-10) + 1e-10)
-    w[~np.isfinite(w)] = 0
-    return A @ np.diag(w) @ A
 
 def eval_similarity_method(A_full, score_fn, seed, test_frac=0.10):
     """Fit similarity on train, evaluate on held-out edges."""

@@ -11,15 +11,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import urllib.request
-from sklearn.decomposition import NMF
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
 from datasets.splitter import train_test_split_graph
 from evaluation.metrics import evaluate
-
-def fit_nmf(A, k=8, seed=42):
-    model = NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=1000)
-    return model.fit_transform(A)
+from methods.standard_nmf import fit_nmf
 
 def align_to_reference(U_ref, U_other, eps=1e-10):
     U_r = U_ref   / (np.linalg.norm(U_ref,   axis=0, keepdims=True) + eps)

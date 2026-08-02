@@ -9,12 +9,12 @@ Original file is located at
 
 import urllib.request, gzip, numpy as np, pandas as pd
 from collections import defaultdict
-from sklearn.decomposition import NMF
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
 from datasets.loader import build_dept_networks
 from datasets.splitter import train_test_split_graph
 from evaluation.metrics import evaluate
+from methods.standard_nmf import fit_nmf
 from datasets.loader import build_dept_networks
 from datasets.splitter import train_test_split_graph
 
@@ -58,10 +58,6 @@ for d, info in sorted_depts[:5]:
 print(f"\nBottom 5 sparsest:")
 for d, info in sorted_depts[-5:]:
     print(f"  Dept {d:3d}: n={info['n']:4d}  edges={info['edges']:4d}  density={info['density']:.4f}")
-
-def fit_nmf(A, k=8, seed=42):
-    model = NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=1000)
-    return model.fit_transform(A)
 
 def gram_matching_transfer(U, G_new, eps=1e-10):
     G = U.T @ U

@@ -10,17 +10,12 @@ Original file is located at
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 import urllib.request, gzip
 from collections import defaultdict
-from sklearn.decomposition import NMF
 from scipy.optimize import linear_sum_assignment
 from scipy.stats import wilcoxon
 from datasets.splitter import train_test_split_graph
 from datasets.loader import build_dept_networks
 from evaluation.metrics import evaluate
-from datasets.splitter import train_test_split_graph
-from datasets.loader import build_dept_networks
-
-def fit_nmf(A, k=6, seed=42):
-    return NMF(n_components=k, init="nndsvda", random_state=seed, max_iter=1000).fit_transform(A)
+from methods.standard_nmf import fit_nmf
 
 def gram_matching_transfer(U, G_new, eps=1e-10):
     G = U.T@U

@@ -1,0 +1,11 @@
+dataset: Vickers
+test_frac: 0.10
+n_seeds: 5
+k: 5
+alpha: 0.25
+methods:
+  - std_nmf
+  - clc_nmf
+  - cn
+  - jaccard
+  - aa

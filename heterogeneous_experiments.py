@@ -15,8 +15,9 @@ from datasets.loader import build_dept_networks
 from datasets.splitter import train_test_split_graph
 from evaluation.metrics import evaluate
 from methods.standard_nmf import fit_nmf
-from datasets.loader import build_dept_networks
-from datasets.splitter import train_test_split_graph
+from methods.clc.transfer import gram_matching_transfer
+from methods.clc.alignment import structural_community_fingerprint, hetero_community_align
+from methods.clc.reliability import reliability_weight
 
 # ── Download ───────────────────────────────────────────────────────────────
 print("Downloading Email-Eu-core from SNAP...")
@@ -58,60 +59,6 @@ for d, info in sorted_depts[:5]:
 print(f"\nBottom 5 sparsest:")
 for d, info in sorted_depts[-5:]:
     print(f"  Dept {d:3d}: n={info['n']:4d}  edges={info['edges']:4d}  density={info['density']:.4f}")
-
-def gram_matching_transfer(U, G_new, eps=1e-10):
-    G = U.T @ U
-    vals_g, vecs_g = np.linalg.eigh(G)
-    vals_g = np.maximum(vals_g, 0)
-    inv_sqrt = np.where(vals_g > eps, 1.0 / np.sqrt(vals_g), 0.0)
-    G_inv_sqrt = vecs_g @ np.diag(inv_sqrt) @ vecs_g.T
-    vals_new, vecs_new = np.linalg.eigh(G_new)
-    vals_new = np.maximum(vals_new, 0)
-    G_new_sqrt = vecs_new @ np.diag(np.sqrt(vals_new)) @ vecs_new.T
-    U_new = U @ (G_inv_sqrt @ G_new_sqrt)
-    return np.maximum(U_new, 0)
-
-def structural_community_fingerprint(G, U, A):
-    """
-    Describe each community by structural properties:
-    [norm_size, internal_density, external_connectivity, centrality_proxy]
-    These descriptors are comparable across layers with different nodes.
-    """
-    k = U.shape[1]
-    n = U.shape[0]
-    # Soft community assignment (probabilistic)
-    assignments = U / (U.sum(axis=1, keepdims=True) + 1e-10)
-
-    fps = []
-    for c in range(k):
-        w = assignments[:, c]                     # soft weights
-        size_frac = w.sum() / n                   # relative community size
-
-        # Weighted internal density
-        if w.sum() > 0:
-            int_density = (w[:, None] * A * w[None, :]).sum() / (w.sum()**2 + 1e-10)
-            ext_conn    = (w[:, None] * A * (1-w[None, :])).sum() / (w.sum()*(1-w).sum() + 1e-10)
-            gram_diag   = G[c, c] / (G.trace() + 1e-10)
-        else:
-            int_density = ext_conn = gram_diag = 0.0
-
-        fps.append([size_frac, int_density, ext_conn, gram_diag])
-
-    return np.array(fps)  # k × 4
-
-
-def hetero_community_align(G_ref, U_ref, A_ref, G_other, U_other, A_other):
-    """Align communities using structural fingerprints."""
-    fp_ref   = structural_community_fingerprint(G_ref,   U_ref,   A_ref)
-    fp_other = structural_community_fingerprint(G_other, U_other, A_other)
-
-    # Normalise
-    fp_r = fp_ref   / (np.linalg.norm(fp_ref,   axis=1, keepdims=True) + 1e-10)
-    fp_o = fp_other / (np.linalg.norm(fp_other, axis=1, keepdims=True) + 1e-10)
-    sim  = fp_r @ fp_o.T
-    _, col_ind = linear_sum_assignment(-sim)
-    return col_ind
-
 
 def run_hetero_email(layers_A, layer_names, seed, alpha=0.25, k=6):
     """CLC-NMF for heterogeneous layers using structural community alignment."""
@@ -287,11 +234,6 @@ for trial, (d_pick, s_pick) in enumerate(
 
 print(f"\nOverall mean gain across all trials: {np.mean(all_group_results):+.4f}")
 print(f"Positive in {sum(g>0 for g in all_group_results)}/5 trials")
-
-def reliability_weight(A_train, U):
-    recon = U @ U.T
-    err = np.linalg.norm(A_train - recon, 'fro') / (np.linalg.norm(A_train, 'fro') + 1e-10)
-    return 1.0 / (err + 1e-10)
 
 def run_hetero_reliability(layers, layer_names, seed, alpha=0.25, k=6):
     """Heterogeneous (different node counts) + reliability weighting."""

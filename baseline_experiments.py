@@ -16,23 +16,9 @@ from scipy.stats import wilcoxon
 from datasets.splitter import train_test_split_graph
 from evaluation.metrics import evaluate
 from methods.standard_nmf import fit_nmf
-
-def align_to_reference(U_ref, U_other, eps=1e-10):
-    U_r = U_ref   / (np.linalg.norm(U_ref,   axis=0, keepdims=True) + eps)
-    U_o = U_other / (np.linalg.norm(U_other, axis=0, keepdims=True) + eps)
-    _, col_ind = linear_sum_assignment(-(U_r.T @ U_o))
-    return U_other[:, col_ind]
-
-def gram_matching_transfer(U, G_new, eps=1e-10):
-    G = U.T @ U
-    vals_g, vecs_g = np.linalg.eigh(G)
-    vals_g = np.maximum(vals_g, 0)
-    inv_sqrt = np.where(vals_g > eps, 1.0/np.sqrt(vals_g), 0.0)
-    G_inv_sqrt = vecs_g @ np.diag(inv_sqrt) @ vecs_g.T
-    vals_new, vecs_new = np.linalg.eigh(G_new)
-    vals_new = np.maximum(vals_new, 0)
-    G_new_sqrt = vecs_new @ np.diag(np.sqrt(vals_new)) @ vecs_new.T
-    return np.maximum(U @ (G_inv_sqrt @ G_new_sqrt), 0)
+from methods.clc.alignment import align_to_reference
+from methods.clc.transfer import gram_matching_transfer
+from methods.clc.reliability import reliability_weight
 
 def run_on_layers(layers, layer_names, seed, alpha=0.25, k=8):
     rng = np.random.default_rng(seed)
@@ -239,12 +225,6 @@ for alpha_test in [0.1, 0.25, 0.5, 0.75, 1.0]:
     gain = sub.auc_clc.mean() - sub.auc_baseline.mean()
     _, p = wilcoxon(sub.auc_clc.values, sub.auc_baseline.values) if not np.allclose(sub.auc_clc.values, sub.auc_baseline.values) else (0, 1.0)
     print(f"  α={alpha_test:.2f}: Friendship {sub.auc_baseline.mean():.3f} → {sub.auc_clc.mean():.3f}  gain={gain:+.4f}  p={p:.4f}")
-
-def reliability_weight(A_train, U):
-    """Reliability = inverse relative reconstruction error (density-independent)."""
-    recon = U @ U.T
-    err = np.linalg.norm(A_train - recon, 'fro') / (np.linalg.norm(A_train, 'fro') + 1e-10)
-    return 1.0 / (err + 1e-10)
 
 def run_reliability(layers, layer_names, seed, alpha=0.25, k=5):
     """CLC-NMF v2: reliability-weighted (reconstruction quality, not density)."""

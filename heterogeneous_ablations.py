@@ -16,18 +16,8 @@ from datasets.splitter import train_test_split_graph
 from datasets.loader import build_dept_networks
 from evaluation.metrics import evaluate
 from methods.standard_nmf import fit_nmf
-
-def gram_matching_transfer(U, G_new, eps=1e-10):
-    G = U.T@U
-    vg,Vg = np.linalg.eigh(G); vg=np.maximum(vg,0)
-    Gis = Vg@np.diag(np.where(vg>eps,1/np.sqrt(vg),0))@Vg.T
-    vn,Vn = np.linalg.eigh(G_new); vn=np.maximum(vn,0)
-    Gns = Vn@np.diag(np.sqrt(vn))@Vn.T
-    return np.maximum(U@(Gis@Gns), 0)
-
-def reliability_weight(A_train, U):
-    err = np.linalg.norm(A_train - U@U.T,'fro')/(np.linalg.norm(A_train,'fro')+1e-10)
-    return 1.0/(err+1e-10)
+from methods.clc.transfer import gram_matching_transfer
+from methods.clc.reliability import reliability_weight
 
 print("Helpers ready.")
 

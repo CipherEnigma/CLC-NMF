@@ -1,4 +1,5 @@
 from datasets.loader import load_comune_multiplex
+from datasets.synthetic import load_synthetic_dataset
 
 DATASET_REGISTRY = {
     "Vickers": {
@@ -26,6 +27,9 @@ DATASET_REGISTRY = {
         "n_nodes": 1198,
         "loader": load_comune_multiplex,
     },
+    "Synthetic": {
+        "loader": load_synthetic_dataset,
+    },
 }
 
 
@@ -37,7 +41,12 @@ def load_dataset(name):
         )
     entry = DATASET_REGISTRY[name]
     loader_fn = entry["loader"]
-    return loader_fn(entry["url"], entry["n_nodes"])
+    kwargs = {}
+    if "url" in entry:
+        kwargs["url"] = entry["url"]
+    if "n_nodes" in entry:
+        kwargs["n_nodes"] = entry["n_nodes"]
+    return loader_fn(**kwargs)
 
 
 def get_dataset(name):

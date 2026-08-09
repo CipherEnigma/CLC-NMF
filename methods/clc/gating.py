@@ -22,3 +22,38 @@ def validation_gate(A_full, val_edges, A_base, A_clc, seed=0):
     vc, _ = evaluate(A_full, val_edges, A_clc, seed=seed)
     use_clc = vc > vb
     return (A_clc if use_clc else A_base), use_clc
+
+
+def multi_candidate_gate(A_full, val_edges, candidates, seed=0):
+    """Multi-candidate empirical model selection: evaluates every candidate's
+    held-out validation AUC and returns the name and score matrix of the
+    best-performing one. Generalises `validation_gate` from a binary
+    accept/reject decision to a selection among any number of candidate
+    hypotheses (e.g. no-transfer baseline, Gram-geometry transfer, a
+    node-level naive blend when node correspondence is available, or a
+    combination) -- the same held-out empirical model-selection principle,
+    widened.
+
+    Parameters
+    ----------
+    A_full : np.ndarray
+        Full ground-truth adjacency matrix, for correct negative sampling.
+    val_edges : np.ndarray
+        Held-out validation edge coordinates.
+    candidates : dict[str, np.ndarray]
+        Mapping from candidate name to its predicted score matrix. Should
+        always include a "baseline" (no-transfer) entry, so the gate can
+        never do worse than not transferring at all.
+    seed : int, default=0
+
+    Returns
+    -------
+    best_name : str
+    best_scores : np.ndarray
+    """
+    aucs = {}
+    for name, scores in candidates.items():
+        auc, _ = evaluate(A_full, val_edges, scores, seed=seed)
+        aucs[name] = auc
+    best_name = max(aucs, key=aucs.get)
+    return best_name, candidates[best_name]

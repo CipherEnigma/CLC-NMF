@@ -28,7 +28,7 @@ def run_validation_gate_sweep(
             trains = [sp[0] for sp in splits]
             test_edges = [sp[1] for sp in splits]
 
-            clc_preds, std_preds = fit_clc_nmf(
+            clc_preds, std_preds, _ = fit_clc_nmf(
                 trains, k=k, alpha=alpha, seed=seed, gating_mode="reliability"
             )
 

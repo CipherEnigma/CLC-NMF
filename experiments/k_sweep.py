@@ -21,7 +21,7 @@ def run_k_sweep(layers, k_grid=[2, 4, 6, 8, 10, 12], n_seeds=20, alpha=0.25, tes
             trains = [sp[0] for sp in splits]
             test_edges = [sp[1] for sp in splits]
 
-            clc_preds, std_preds = fit_clc_nmf(
+            clc_preds, std_preds, _ = fit_clc_nmf(
                 trains, k=k, alpha=alpha, seed=seed, gating_mode="reliability"
             )
 

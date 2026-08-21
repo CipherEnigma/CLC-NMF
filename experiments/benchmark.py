@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 import numpy as np
 import pandas as pd
 from datasets.splitter import train_val_test_split_graph
-from datasets.registry import load_dataset
+from datasets.registry import load_dataset, has_node_correspondence
 from evaluation.metrics import evaluate
 from evaluation.statistics import paired_wilcoxon_test
 from methods.clc.model import fit_clc_nmf
@@ -15,8 +15,15 @@ from methods.aa import score_adamic_adar
 from experiments.configs import DATASETS, N_SEEDS, K, ALPHA, TEST_FRAC, VAL_FRAC
 
 
-def run_benchmark_on_layers(layers, n_seeds=20, k=6, alpha=0.25, test_frac=0.10, val_frac=0.15):
+def run_benchmark_on_layers(layers, n_seeds=20, k=6, alpha=0.25, test_frac=0.10, val_frac=0.15,
+                             node_correspondence=None, seed_offset=0):
     """Runs full method benchmark (CN, Jaccard, AA, Standard-NMF, CLC-NMF) across seeds.
+
+    seed_offset : int, default=0
+        Added to every seed used for splitting/fitting. Used to run a
+        confirmatory pass on a seed range that was never inspected while
+        developing the pipeline (e.g. seed_offset=1000), as a genuinely
+        held-out check distinct from the primary 0..n_seeds-1 sweep.
 
     CLC-NMF uses the real validation gate (§3.2 Step 5): a per-layer
     train/validation/test split, with the gate deciding acceptance from
@@ -24,12 +31,20 @@ def run_benchmark_on_layers(layers, n_seeds=20, k=6, alpha=0.25, test_frac=0.10,
     Standard-NMF and CLC-NMF are both fit on the identical (validation- and
     test-reduced) training graph, so the comparison isn't confounded by
     differing training data.
+
+    node_correspondence : bool
+        Whether these layers genuinely share node identity (real multiplex
+        data), decided by the caller from dataset identity. Must NOT be
+        inferred from matching layer sizes: several heterogeneous synthetic
+        conditions generate same-sized but entirely disjoint populations,
+        which shape-matching would wrongly classify as corresponding,
+        illegitimately admitting the node-level naive/combined candidates.
+        Required (not optional) when called from run_benchmark; falls back
+        to shape-matching only if left unset, for standalone callers.
     """
     n_layers = len(layers)
-    # A naive node-level baseline is only computable when every layer shares
-    # the same node-set size; with heterogeneous (disjoint) node sets across
-    # layers there is no correspondence to average scores over at all.
-    node_correspondence = len(set(A.shape[0] for A in layers)) == 1
+    if node_correspondence is None:
+        node_correspondence = len(set(A.shape[0] for A in layers)) == 1
 
     results_acc = {
         i: {m: [] for m in ["CN", "Jaccard", "AA", "StdNMF", "NaiveAvg", "CLC"]}
@@ -37,7 +52,7 @@ def run_benchmark_on_layers(layers, n_seeds=20, k=6, alpha=0.25, test_frac=0.10,
     }
     selection_acc = {i: [] for i in range(n_layers)}
 
-    for seed in range(n_seeds):
+    for seed in range(seed_offset, seed_offset + n_seeds):
         rng = np.random.default_rng(seed)
         splits = [train_val_test_split_graph(A, test_frac=test_frac, val_frac=val_frac, rng=rng)
                   for A in layers]
@@ -48,6 +63,7 @@ def run_benchmark_on_layers(layers, n_seeds=20, k=6, alpha=0.25, test_frac=0.10,
         clc_preds, std_preds, selected = fit_clc_nmf(
             trains, full_layers=layers, val_edges=val_edges,
             k=k, alpha=alpha, seed=seed, gating_mode="validation",
+            node_correspondence=node_correspondence,
         )
         naive_preds = fit_naive_avg(trains, alpha=alpha, k=k, seed=seed)[0] if node_correspondence else None
 
@@ -165,6 +181,7 @@ def run_benchmark(
         summary_df, _ = run_benchmark_on_layers(
             layers, n_seeds=n_seeds, k=k_ds, alpha=alpha,
             test_frac=test_frac, val_frac=val_frac,
+            node_correspondence=has_node_correspondence(ds_name),
         )
         summary_df["dataset"] = ds_name
         summary_df["layer_name"] = names[: len(summary_df)]

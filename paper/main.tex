@@ -13,7 +13,7 @@
 % header/footer. Update venue/date/location if the final CFP specifies
 % different wording; these do not appear in the anonymized title block.
 % Same fragile-argument caveat as the author block: plain text only, no \todo{}.
-\acmConference[CODS-COMAD 2026]{ACM India Joint International Conference on Data Science and Management of Data}{FILL IN: exact conference dates}{Dhirubhai Ambani University, Gandhinagar, India}
+\acmConference[CODS-COMAD 2026]{ACM India Joint International Conference on Data Science and Management of Data}{December 13--16, 2026}{Dhirubhai Ambani University, Gandhinagar, India}
 \acmYear{2026}
 \acmISBN{}
 \acmDOI{}
@@ -34,6 +34,13 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{remark}{Remark}
 
+% acmart's \author{} commands also populate the PDF's internal metadata
+% (Document Properties > Author), which is NOT suppressed by the `anonymous`
+% class option -- only the visible page text is. Scrub it explicitly so the
+% compiled PDF cannot leak identity via its metadata even though the
+% rendered page correctly shows "Anonymous Author(s)". Restore at camera-ready.
+\hypersetup{pdfauthor={}, pdftitle={Community-Geometry Transfer for Link Prediction in Heterogeneous Multilayer Networks}}
+
 \begin{document}
 
 \title{Community-Geometry Transfer for Link Prediction in Heterogeneous Multilayer Networks}
@@ -48,34 +55,35 @@
 % "Illegal parameter number" / "Too many }'s" errors if given anything but
 % plain text -- do not put \todo{} (or any \textcolor/\textbf-based macro)
 % inside these four fields. Fill in plain text directly instead.
+\author{Pragunie Aditya}
+\affiliation{%
+  \institution{Shiv Nadar Institution of Eminence}
+  \city{Delhi-NCR}
+  \country{India}
+}
+\email{pa735@snu.edu.in}
+
 \author{Rajesh Kumar}
 \affiliation{%
-  \institution{FILL IN: full institution name}
-  \city{FILL IN: city}
-  \country{FILL IN: country}
+  \institution{Amity University}
+  \city{Bangalore}
+  \country{India}
 }
-\email{FILL IN: email}
+\email{rkumar1@blr.amity.edu}
 
 \author{Suchi Kumari}
 \affiliation{%
-  \institution{FILL IN: full institution name}
-  \city{FILL IN: city}
-  \country{FILL IN: country}
+  \institution{Shiv Nadar Institution of Eminence}
+  \city{Delhi-NCR}
+  \country{India}
 }
-\email{FILL IN: email}
+\email{suchi.kumari@snu.edu.in}
 
-\author{Pragunie Aditya}
-\affiliation{%
-  \institution{FILL IN: full institution name}
-  \city{FILL IN: city}
-  \country{FILL IN: country}
-}
-\email{FILL IN: email}
-
-\renewcommand{\shortauthors}{Kumar, Kumari, and Aditya}
+\renewcommand{\shortauthors}{Aditya, Kumar and Kumari}
+\renewcommand{\shorttitle}{Community-Geometry Transfer for Heterogeneous Multilayer Link Prediction}
 
 \begin{abstract}
-Most work on cross-layer link prediction targets \emph{multiplex} networks, where every layer shares the same node set and layers differ only in relation type. Many real systems are not multiplex: an organization's departments, or the disjoint ego-networks of independent social-platform users, are \emph{heterogeneous multilayer networks} in which layers have entirely different, non-overlapping node populations and no cross-layer node correspondence exists at all. Recent work has explicitly noted that this general setting remains comparatively understudied. We present \textbf{CLC-NMF}, a training-free framework that improves intra-layer link prediction in this setting by transferring \emph{community geometry}---the node-invariant Gram matrix $\mathbf{G}=\mathbf{U}^\top\mathbf{U}$ of a layer's non-negative factorization---from reliably-reconstructed layers to unreliable ones, without requiring any node correspondence. A closed-form Gram-matching update reproduces a target community geometry exactly, and a validation-gated selection mechanism (a form of held-out model selection related to stacking and negative-transfer gating) chooses, per layer, whichever of several candidate predictors---including a node-level candidate when node correspondence happens to be available---improves held-out validation AUC, or reverts to the untransferred baseline otherwise. On two independent real heterogeneous multilayer networks (SNAP Email-Eu-core, 19 department subnetworks; SNAP Twitch ego-networks, 20 disjoint friend-circle subnetworks), CLC-NMF improves AUC on 33 of 39 layers with zero significant regressions, and 13 of 39 improvements are individually significant after multiple-comparison correction ($p<0.05$, Benjamini--Hochberg, 50 seeds). A controlled synthetic suite with planted, ground-truth community structure shows the same mechanism succeeds specifically when layers have genuine multi-community organization to share, and is honestly mixed otherwise---a boundary condition we characterize directly rather than obscure. For contrast, we additionally evaluate on standard multiplex benchmarks, where node correspondence lets a much simpler node-level baseline dominate; CLC-NMF's gate correctly detects this and adaptively falls back to it, while still recovering large, significant gains ($p<0.001$) on the one multiplex network (London Transport) whose layers are structurally incompatible for that baseline.
+Most work on cross-layer link prediction targets \emph{multiplex} networks, where every layer shares the same node set and layers differ only in relation type. Many real systems are not multiplex: an organization's departments, or the disjoint ego-networks of independent social-platform users, are \emph{heterogeneous multilayer networks} in which layers have entirely different, non-overlapping node populations and no cross-layer node correspondence exists at all. Recent work has explicitly noted that this general setting remains comparatively understudied. We present \textbf{CLC-NMF}, a gradient-free, non-iteratively-coupled framework that improves intra-layer link prediction in this setting by transferring \emph{community geometry}---the node-invariant Gram matrix $\mathbf{G}=\mathbf{U}^\top\mathbf{U}$ of a layer's non-negative factorization---from confidently-reconstructed layers to less confidently-reconstructed ones, without requiring any node correspondence. A closed-form Gram-matching update reproduces a target community geometry exactly (up to a final non-negativity step, empirically near-exact), and a validation-gated selection mechanism (a form of held-out model selection related to stacking and negative-transfer gating) chooses, per layer, whichever of several candidate predictors---including a node-level candidate when node correspondence happens to be available---improves held-out validation AUC, or reverts to the untransferred baseline otherwise. On two independent real heterogeneous multilayer networks (SNAP Email-Eu-core, 19 department subnetworks; SNAP Twitch ego-networks, 20 disjoint friend-circle subnetworks), CLC-NMF improves AUC on 33 of 39 layers with zero significant regressions, and 13 of 39 improvements are individually significant after multiple-comparison correction ($p<0.05$, Benjamini--Hochberg, 50 seeds). A controlled synthetic suite with planted, ground-truth community structure shows the same mechanism succeeds specifically when layers have genuine multi-community organization to share, and is mixed otherwise---a boundary condition we characterize directly. For contrast, we additionally evaluate on standard multiplex benchmarks, where node correspondence lets a much simpler node-level baseline dominate; CLC-NMF's gate correctly detects this and adaptively falls back to it, while still recovering large, significant gains ($p<0.001$) on the one multiplex network (London Transport) whose layers are structurally incompatible for that baseline.
 \end{abstract}
 
 \keywords{Link Prediction, Heterogeneous Multilayer Networks, Non-negative Matrix Factorization, Gram Matrix, Model Selection, Negative Transfer}
@@ -86,19 +94,25 @@ Most work on cross-layer link prediction targets \emph{multiplex} networks, wher
 \section{Introduction}
 \label{sec:intro}
 
-Multilayer networks describe systems in which entities interact through several distinct relation types, each represented as a layer~\cite{kivela2014multilayer,boccaletti2014structure}. The great majority of work on cross-layer link prediction restricts attention to a special case of this framework: \emph{multiplex} networks, in which every layer shares an identical (or near-identical) node set, so that node $i$ in one layer is understood, by construction, to be the same entity as node $i$ in every other layer. Standard multiplex benchmarks---physicians and their advice/discussion/friendship ties~\cite{coleman1957diffusion}, schoolchildren and their classroom relations~\cite{vickers1981representing}, a tailor shop's instrumental and social ties~\cite{kapferer1972strategy}---are all of this form.
+Multilayer networks describe systems in which entities interact through several distinct relation types, each represented as a layer~\cite{kivela2014multilayer,boccaletti2014structure}. Most work on cross-layer link prediction handles only a special case of this: \emph{multiplex} networks, where every layer shares an identical (or near-identical) node set, so that node $i$ in one layer is understood, by construction, to be the same entity as node $i$ in every other layer. The standard benchmarks reflect this: physicians and their advice/discussion/friendship ties~\cite{coleman1957diffusion}, schoolchildren and their classroom relations~\cite{vickers1981representing}, a tailor shop's instrumental and social ties~\cite{kapferer1972strategy} all share this same-node-set structure.
 
-Many real systems are not multiplex. An organization's departments are distinct populations of people; the ego-networks of independent social-media users share no members at all; interdependent infrastructure layers (power, communication, transport) connect physically distinct classes of entities. These are \emph{general heterogeneous multilayer networks}: layers with entirely disjoint node populations, for which no assumption of node correspondence is available. This is not a niche distinction. A 2024 study explicitly frames the gap: ``existing research on link prediction for multilayer networks mainly focuses on multiplexed networks with homogeneous nodes and heterogeneous edges, while there are relatively few studies on general multilayer networks with heterogeneous nodes and edges''~\cite{liu2024motifs}. Node-correspondence-free methods for this setting remain comparatively rare, and empirical benchmarks for it are scarce~\cite{hmn2023}.
+Many real systems don't. An organization's departments are distinct populations of people. The ego-networks of independent social-media users share no members at all. Interdependent infrastructure layers---power, communication, transport---connect physically distinct classes of entities. These are \emph{general heterogeneous multilayer networks}: layers with entirely disjoint node populations, where no assumption of node correspondence holds. This is not a niche case. A 2024 study frames the gap directly: ``existing research on link prediction for multilayer networks mainly focuses on multiplexed networks with homogeneous nodes and heterogeneous edges, while there are relatively few studies on general multilayer networks with heterogeneous nodes and edges''~\cite{liu2024motifs}. Methods that don't need node correspondence remain rare, and benchmarks for this setting are scarce~\cite{hmn2023}.
 
-This distinction matters for method design, not only for terminology. Any method that represents cross-layer information at the level of individual nodes---node embeddings, node-level neighbourhood statistics, or a direct average of per-layer prediction scores---presupposes that a node in one layer can be related to a node in another. That presupposition is simply unavailable in a heterogeneous multilayer network, and it is precisely what most multiplex link-prediction methods rely on.
+The distinction isn't just terminological -- it determines which methods can even be applied. Node embeddings, node-level neighbourhood statistics, averaging one layer's prediction scores with another's: all of these presuppose that a node in one layer can be related to a node in another. That presupposition does not exist in a heterogeneous multilayer network, and it is exactly what most multiplex link-prediction methods rely on -- which is why they do not transfer to this setting.
 
-We propose \textbf{CLC-NMF} (Community-Level Coupling NMF), which sidesteps this requirement by transferring \emph{community geometry} instead of node-level information. For a layer factorised as $\mathbf{A}\approx\mathbf{U}\mathbf{U}^\top$, the Gram matrix $\mathbf{G}=\mathbf{U}^\top\mathbf{U}\in\mathbb{R}^{k\times k}$ summarises how the $k$ latent communities of that layer relate to one another, independently of which, or how many, physical nodes realise them. Because $\mathbf{G}$ never references a node index, it is transferable between layers with no shared nodes at all---the regime this paper targets.
+We propose \textbf{CLC-NMF} (Community-Level Coupling NMF), which sidesteps the problem by transferring \emph{community geometry} instead of node-level information. Factorise a layer as $\mathbf{A}\approx\mathbf{U}\mathbf{U}^\top$, and the Gram matrix $\mathbf{G}=\mathbf{U}^\top\mathbf{U}\in\mathbb{R}^{k\times k}$ captures how the $k$ latent communities of that layer relate to each other, independently of which, or how many, physical nodes realise them. $\mathbf{G}$ never references a node index, so it can move between layers with no shared nodes at all -- the regime this paper targets.
 
-Three ingredients make the transfer both effective and safe. First, \emph{reliability weighting} identifies which layers' community structure is trustworthy from reconstruction quality, not edge density. Second, a closed-form \emph{Gram-matching update} reproduces a target community geometry exactly (Proposition~\ref{prop:correctness}), without joint re-optimisation. Third, a \emph{validation-gated selection} mechanism empirically chooses, per layer, whichever of several candidate predictors improves held-out AUC---always including the untransferred baseline and the geometry-only transfer, and additionally a node-level candidate specifically when node correspondence happens to be available (i.e.\ on multiplex-style layers), so that the method degrades gracefully to a strong node-level baseline where one applies, and to pure geometry transfer where it does not. We are explicit that this gate is an instance of held-out model selection, closely related to stacked generalisation~\cite{wolpert1992stacking,ghasemian2020stacking} and to gating mechanisms used to mitigate negative transfer in domain adaptation~\cite{wang2019characterizing,dann-gate2024}; our contribution is not the selection principle itself but its application, with a node-invariant candidate, to link prediction across layers with no node correspondence.
+Three things make that transfer both work and stay safe.
+
+\emph{Confidence weighting} decides which layers' community structure to trust, based on reconstruction quality rather than edge density -- a sparse-but-clean layer is not penalised just for being small.
+
+A closed-form \emph{Gram-matching update} reproduces a target community geometry exactly before a final non-negativity projection, and near-exactly after it (Proposition~\ref{prop:correctness}, Remark~\ref{prop:projection-distortion}). No joint re-optimisation is needed.
+
+A \emph{validation-gated selection} mechanism checks, per layer, which of several candidates actually improves held-out AUC: the untransferred baseline, the geometry-only transfer, and, only when node correspondence happens to be available (i.e.\ on multiplex-style layers), a node-level candidate too. The method degrades gracefully either way -- to a strong node-level baseline where one applies, to pure geometry transfer where it does not. This gate is an instance of held-out model selection, closely related to stacked generalisation~\cite{wolpert1992stacking,ghasemian2020stacking} and to negative-transfer gating in domain adaptation~\cite{wang2019characterizing,dann-gate2024}. The contribution here is the node-invariant candidate itself and its use in a setting with no node correspondence, not the selection principle.
 
 In one sentence: \textbf{existing cross-layer methods transfer node-level information; we transfer community geometry instead}, so the transfer survives even when no node in one layer can be related to any node in another.
 
-\textbf{Contributions.} (1) A provably exact, closed-form Gram-matching transfer (Proposition~\ref{prop:correctness}) requiring no node correspondence. (2) A validation-gated, multi-candidate selection mechanism with an asymptotic consistency argument (Proposition~\ref{prop:gate}, an empirical rather than finite-sample safety property) and a bounded-perturbation guarantee (Proposition~\ref{prop:bound}). (3) Evaluation on two independent real heterogeneous multilayer networks from different domains, a controlled synthetic suite with planted community structure, and, for contrast, standard multiplex benchmarks. (4) An honest characterisation of where the mechanism succeeds and where it does not, including two null/negative findings (\S\ref{subsec:ablation}) we report rather than omit.
+\textbf{Contributions.} (1) A closed-form Gram-matching transfer, provably exact before non-negativity projection and empirically near-exact after it (Proposition~\ref{prop:correctness}, Remark~\ref{prop:projection-distortion}), requiring no node correspondence. (2) A validation-gated, multi-candidate selection mechanism with an asymptotic consistency argument (Proposition~\ref{prop:gate}, an empirical rather than finite-sample safety property). (3) Evaluation on two independent real heterogeneous multilayer networks from different domains, a controlled synthetic suite with planted community structure, and, for contrast, standard multiplex benchmarks. (4) A characterisation of where the mechanism succeeds and where it does not, including two null/negative findings (\S\ref{subsec:ablation}).
 
 % ============================================================
 \section{Related Work}
@@ -106,7 +120,7 @@ In one sentence: \textbf{existing cross-layer methods transfer node-level inform
 
 \textbf{Similarity- and factorization-based link prediction.} Local similarity indices---Common Neighbours~\cite{libennowell2007}, Jaccard, and Adamic--Adar~\cite{adamic2003}---predict links from shared neighbourhood structure using only single-layer information (surveys:~\cite{lu2011link,kumar2020}). NMF~\cite{lee1999learning} factorises the adjacency matrix into non-negative latent factors, yielding an inner-product decoder $\hat{\mathbf{A}}=\mathbf{U}\mathbf{U}^\top$; Graph-Regularized NMF~\cite{cai2011graph} adds within-layer Laplacian regularisation. Both are single-layer methods.
 
-\textbf{Multiplex link prediction.} Interlayer-similarity methods~\cite{shakibian2024,tang2024} aggregate neighbourhood scores across layers via a layer-relevance measure, but require a shared node set and typically use \emph{fixed} rather than adaptive weighting~\cite{tang2024}. Embedding methods such as MultiSAGE~\cite{gallo2023multisage} learn cross-layer representations via message passing, at the cost of training, node features, and an assumed node correspondence.
+\textbf{Multiplex link prediction.} Interlayer-similarity methods~\cite{shakibian2024,tang2024} aggregate neighbourhood scores across layers via a layer-relevance measure, but require a shared node set and typically use \emph{fixed} rather than adaptive weighting~\cite{tang2024}. Embedding methods such as MultiplexSAGE~\cite{gallo2023multisage} learn cross-layer representations via message passing, at the cost of training, node features, and an assumed node correspondence.
 
 \textbf{Heterogeneous (general) multilayer networks.} A much smaller literature addresses layers with heterogeneous node populations directly. Liu et al.~\cite{liu2024motifs} propose a motif-based method predicting both intra- and inter-layer links using per-node role functions; to our knowledge this is the closest prior work, though broader in scope (it also predicts inter-layer coupling links, which we do not attempt) and unrelated in mechanism. Standard benchmarks combining multilayer, heterogeneous-node, and non-trivial structure remain scarce~\cite{hmn2023}.
 
@@ -128,73 +142,147 @@ Let $\mathcal{G}=\{G^{(1)},\ldots,G^{(L)}\}$ be a multilayer network of $L$ laye
 
 \paragraph{Step 1 --- Per-layer factorization.} For each layer, solve $\min_{\mathbf{U}^{(l)}\geq 0}\|\mathbf{A}^{(l)}_{\text{train}}-\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top\|_F^2$ via multiplicative updates with \texttt{nndsvda} initialisation; score by $\hat{\mathbf{A}}^{(l)}=\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top$.
 
-\paragraph{Step 2 --- Reliability weighting.} Layers are weighted by reconstruction reliability, $r^{(l)}=(\|\mathbf{A}^{(l)}_{\text{train}}-\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top\|_F/\|\mathbf{A}^{(l)}_{\text{train}}\|_F)^{-1}$, $w^{(l)}=r^{(l)}/\sum_{l'}r^{(l')}$, rather than by edge density -- so a sparse-but-cleanly-structured layer is not undervalued relative to a dense-but-noisy one. This follows established practice in confidence-weighted matrix factorization~\cite{hu2008collaborative} and reliability-weighted multi-view fusion~\cite{han2023trusted}; what is specific here is using the same factorization's own reconstruction error as the signal, replacing the fixed, similarity-based layer weighting of prior multiplex work~\cite{shakibian2024,tang2024} with an adaptive, model-intrinsic one.
+\paragraph{Step 2 --- Confidence weighting.} Layers are weighted by reconstruction confidence, $c^{(l)}=(\|\mathbf{A}^{(l)}_{\text{train}}-\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top\|_F/\|\mathbf{A}^{(l)}_{\text{train}}\|_F)^{-1}$, $w^{(l)}=c^{(l)}/\sum_{l'}c^{(l')}$, rather than by edge density -- so a sparse-but-cleanly-structured layer is not undervalued relative to a dense-but-noisy one. This follows established practice in confidence-weighted matrix factorization~\cite{hu2008collaborative} and reliability-weighted multi-view fusion~\cite{han2023trusted}; what is specific here is using the same factorization's own reconstruction error as the signal, replacing the fixed, similarity-based layer weighting of prior multiplex work~\cite{shakibian2024,tang2024} with an adaptive, model-intrinsic one.
 
-\paragraph{Step 3 --- Community alignment.} NMF communities are, in general, ordered arbitrarily across independently-fit layers; each layer's Gram columns are permuted to the most reliable layer's Gram rows by cosine similarity, solved with the Hungarian algorithm~\cite{kuhn1955}. This operates entirely on $k\times k$ Grams and needs no node correspondence. We report honestly (\S\ref{subsec:ablation}) that it is empirically close to a no-op under the deterministic \texttt{nndsvda} initialisation used throughout -- it resolves to the identity permutation in 409 of 410 tested (seed, layer) pairs across all four datasets checked -- and retain it because it is essentially free and gives a correctness guarantee independent of initialisation scheme, not because it is empirically load-bearing here.
+\paragraph{Step 3 --- Community alignment.} NMF communities are, in general, ordered arbitrarily across independently-fit layers; each layer's Gram columns are permuted to the highest-confidence layer's Gram rows by cosine similarity, solved with the Hungarian algorithm~\cite{kuhn1955}. This operates entirely on $k\times k$ Grams and needs no node correspondence. In practice it is close to a no-op under the deterministic \texttt{nndsvda} initialisation used throughout (\S\ref{subsec:ablation}): it resolves to the identity permutation in 409 of 410 tested (seed, layer) pairs across all four datasets checked. We retain it because it is essentially free and gives a correctness guarantee independent of initialisation scheme, not because it is empirically load-bearing here.
 
-\paragraph{Step 4 --- Shared geometry and transfer.} The shared geometry is $\mathbf{G}_{\text{shared}}=\sum_l w^{(l)}\tilde{\mathbf{G}}^{(l)}$, with $\tilde{\mathbf{G}}^{(l)}=\mathbf{G}^{(l)}/\rho^{(l)}$ density-normalised. For a target layer, $\mathbf{G}^{(l)}_{\text{new}}=(1-\alpha)\mathbf{G}^{(l)}+\alpha\,\mathbf{G}_{\text{shared}}$, rescaled to the layer's own Gram norm, and the factor is updated by the \emph{Gram-matching transfer}
+\paragraph{Step 4 --- Shared geometry and transfer.} The shared geometry is $\mathbf{G}_{\text{shared}}=\sum_l w^{(l)}\tilde{\mathbf{G}}^{(l)}$, with $\tilde{\mathbf{G}}^{(l)}=\mathbf{G}^{(l)}/\rho^{(l)}$ density-normalised. For a target layer, $\mathbf{G}^{(l)}_{\text{new}}=(1-\alpha)\tilde{\mathbf{G}}^{(l)}+\alpha\,\mathbf{G}_{\text{shared}}$, rescaled to the layer's own Gram norm, and the factor is updated by the \emph{Gram-matching transfer}
 \begin{equation}
 \mathbf{U}^{(l)}_{\text{new}}=\max\!\Bigl(\mathbf{U}^{(l)}(\mathbf{G}^{(l)})^{-1/2}(\mathbf{G}^{(l)}_{\text{new}})^{1/2},\;\mathbf{0}\Bigr),
 \label{eq:transfer}
 \end{equation}
-where $(\cdot)^{1/2}$ is the symmetric matrix square root. Because Eq.~\ref{eq:transfer} right-multiplies $\mathbf{U}^{(l)}$ by a $k\times k$ matrix, it preserves the column space of $\mathbf{U}^{(l)}$---the layer's own node-to-community assignment pattern---while resetting only the $k\times k$ community-relationship structure toward the more reliable, shared estimate.
+where $(\cdot)^{1/2}$ is the symmetric matrix square root. Because Eq.~\ref{eq:transfer} right-multiplies $\mathbf{U}^{(l)}$ by a $k\times k$ matrix, it preserves the column space of $\mathbf{U}^{(l)}$---the layer's own node-to-community assignment pattern---while resetting only the $k\times k$ community-relationship structure toward the higher-confidence, shared estimate.
 
 \paragraph{Step 5 --- Multi-candidate validation gate.} Transfer is not applied unconditionally, and Gram-matching is not the only candidate considered. For each layer, we construct a candidate set $\mathcal{C}^{(l)}$:
 \begin{itemize}
 \item \textbf{baseline}: the untransferred score $\hat{\mathbf{A}}^{(l)}$ (always available);
 \item \textbf{gram}: the Gram-matching transfer of Eq.~\ref{eq:transfer} (always available; the only non-baseline candidate when node correspondence is absent);
-\item \textbf{naive}: a node-level blend $(1-\alpha)\hat{\mathbf{A}}^{(l)}+\alpha\,\overline{\hat{\mathbf{A}}}^{(-l)}$ with the mean score matrix of other layers, \textbf{available only when every layer shares the same node-set size} (a proxy for node correspondence being meaningful);
+\item \textbf{naive}: a node-level blend $(1-\alpha)\hat{\mathbf{A}}^{(l)}+\alpha\,\overline{\hat{\mathbf{A}}}^{(-l)}$ with the mean score matrix of other layers, \textbf{available only when node correspondence is explicitly known from dataset identity} (real multiplex data where layers genuinely share the same population; never inferred from layers merely matching in size, which heterogeneous synthetic layers can do by coincidence while remaining entirely disjoint);
 \item \textbf{combined}: the elementwise average of \emph{gram} and \emph{naive}, when both are available.
 \end{itemize}
 A held-out validation set of edges (drawn from the training graph, disjoint from both training and test edges) scores every candidate in $\mathcal{C}^{(l)}$; the candidate with highest validation AUC is selected for final test evaluation. This generalises a binary transfer/no-transfer gate to a small candidate set: node-level information is used when available and meaningful, and the method reduces to pure geometry transfer (or the baseline) otherwise.
 
 Figure~\ref{fig:schematic} summarises the pipeline end to end: only the $k\times k$ Gram matrix ever crosses a layer boundary; the gate alone additionally admits a node-level candidate, and only when layers share a node set.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
+\definecolor{layerA}{rgb}{0.30,0.45,0.69}
+\definecolor{layerB}{rgb}{0.86,0.52,0.32}
+\resizebox{0.95\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=5mm and 6mm,
-  box/.style={draw, rounded corners, align=center, minimum height=6.5mm, font=\scriptsize, fill=blue!5, inner sep=2pt},
-  gbox/.style={draw, rounded corners, align=center, minimum height=6.5mm, font=\scriptsize, fill=orange!8, inner sep=2pt},
-  >={Stealth[length=1.6mm]}
+  >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners, align=center, minimum height=8mm, font=\small, fill=blue!5, inner sep=3pt},
+  gbox/.style={draw, rounded corners, align=center, minimum height=8mm, font=\small, fill=orange!10, inner sep=3pt},
+  lbl/.style={font=\scriptsize, align=center}
 ]
-\node[box] (layers) {Layers $\mathbf{A}^{(1)}\!,\ldots,\mathbf{A}^{(L)}$\\(disjoint node sets)};
-\node[box, below=of layers] (nmf) {Per-layer NMF, Step 1\\$\mathbf{U}^{(l)}$};
-\node[box, below=of nmf] (gram) {Gram extraction\\$\mathbf{G}^{(l)}\!=\!\mathbf{U}^{(l)\top}\mathbf{U}^{(l)}$};
-\node[box, below=of gram] (rel) {Reliability weights\\$w^{(l)}$, Step 2};
-\node[box, below=of rel] (align) {Gram alignment\\(Hungarian), Step 3};
-\node[gbox, below=of align] (shared) {Shared geometry\\$\mathbf{G}_{\text{shared}}$, Step 4};
-\node[gbox, below=of shared] (transfer) {Gram-matching\\transfer, Eq.~1};
-\node[gbox, below=of transfer] (gate) {Multi-candidate gate\\(baseline/gram/naive/\\combined), Step 5};
-\node[box, below=of gate] (out) {Final scores $\hat{\mathbf{A}}^{(l)}_{\text{final}}$};
 
-\draw[->] (layers) -- (nmf);
-\draw[->] (nmf) -- (gram);
-\draw[->] (gram) -- (rel);
-\draw[->] (rel) -- (align);
+% ---- Layer l (top track) ----
+\node[draw, rounded corners, minimum width=2.6cm, minimum height=1.9cm, fill=layerA!8] (layerbox1) at (0,5) {};
+\node[lbl, above=1pt of layerbox1] {Layer $l$ (nodes $1,\ldots,n_l$)};
+\begin{scope}[shift={(0,5)}]
+  \node[circle, fill=layerA, inner sep=1.6pt] (a1) at (-0.7,0.4) {};
+  \node[circle, fill=layerA, inner sep=1.6pt] (a2) at (0.3,0.6) {};
+  \node[circle, fill=layerA, inner sep=1.6pt] (a3) at (0.7,-0.3) {};
+  \node[circle, fill=layerA, inner sep=1.6pt] (a4) at (-0.3,-0.5) {};
+  \node[circle, fill=layerA, inner sep=1.6pt] (a5) at (0,0) {};
+  \draw[layerA] (a1)--(a2) (a2)--(a5) (a5)--(a3) (a5)--(a4) (a1)--(a4) (a3)--(a4);
+\end{scope}
+
+% ---- Layer l' (bottom track) ----
+\node[draw, rounded corners, minimum width=2.6cm, minimum height=1.9cm, fill=layerB!8] (layerbox2) at (0,0.3) {};
+\node[lbl, below=1pt of layerbox2] {Layer $l'$ (nodes $1,\ldots,n_{l'}$)};
+\begin{scope}[shift={(0,0.3)}]
+  \node[circle, fill=layerB, inner sep=1.6pt] (b1) at (-0.6,0.3) {};
+  \node[circle, fill=layerB, inner sep=1.6pt] (b2) at (0.5,0.4) {};
+  \node[circle, fill=layerB, inner sep=1.6pt] (b3) at (0.6,-0.4) {};
+  \node[circle, fill=layerB, inner sep=1.6pt] (b4) at (-0.5,-0.4) {};
+  \draw[layerB] (b1)--(b2) (b2)--(b3) (b3)--(b4) (b4)--(b1) (b1)--(b3);
+\end{scope}
+
+% ---- "no node correspondence" marker ----
+\draw[<->, dashed, thick, red!70!black] (layerbox1.west) .. controls (-2.3,5) and (-2.3,0.3) .. (layerbox2.west);
+\node[red!70!black, font=\Large] at (-2.55,2.65) {$\times$};
+\node[lbl, red!60!black, text width=1.7cm] at (-3.55,2.65) {no node\\correspondence};
+
+% ---- NMF ----
+\node[box, minimum width=1.9cm] (nmf1) at (3.6,5) {Per-layer NMF\\$\mathbf{U}^{(l)}$};
+\node[box, minimum width=1.9cm] (nmf2) at (3.6,0.3) {Per-layer NMF\\$\mathbf{U}^{(l')}$};
+\draw[->] (layerbox1) -- (nmf1);
+\draw[->] (layerbox2) -- (nmf2);
+
+% ---- Gram matrix icons ----
+\node[gbox, minimum width=2.5cm] (gram1) at (6.9,5) {$\mathbf{G}^{(l)}\!=\!\mathbf{U}^{(l)\top}\mathbf{U}^{(l)}$};
+\node[gbox, minimum width=2.5cm] (gram2) at (6.9,0.3) {$\mathbf{G}^{(l')}\!=\!\mathbf{U}^{(l')\top}\mathbf{U}^{(l')}$};
+\draw[->] (nmf1) -- (gram1);
+\draw[->] (nmf2) -- (gram2);
+
+% ---- middle row: confidence weighting, then alignment, then shared geometry ----
+% (order matches the text: Step 2 must run first, since alignment needs to
+% know which layer is highest-confidence before it can pick that layer as
+% the reference to align everyone else to.)
+\node[box, minimum width=2.3cm, minimum height=1.05cm] (weight) at (10.1,2.65) {Confidence weighting,\\Step~2};
+\draw[->] (gram1) -- (weight);
+\draw[->] (gram2) -- (weight);
+
+\node[box, minimum width=2.0cm, minimum height=1.05cm] (align) at (12.9,2.65) {Align communities\\(Hungarian), Step~3};
+\draw[->] (weight) -- (align);
+
+\node[gbox, minimum width=2.1cm, minimum height=1.05cm] (shared) at (15.6,2.65) {Shared geometry\\$\mathbf{G}_{\text{shared}}$, Step~4};
 \draw[->] (align) -- (shared);
-\draw[->] (shared) -- (transfer);
-\draw[->] (transfer) -- (gate);
-\draw[->] (gate) -- (out);
-\end{tikzpicture}
-\caption{CLC-NMF pipeline. Only the Gram matrix (Step 2--4) ever crosses a layer boundary; the gate (Step 5) additionally admits a node-level candidate only when layers share a node set.}
+
+% ---- split back out to each track: gram-matching transfer ----
+\node[gbox, minimum width=2.0cm] (tr1) at (18.4,5) {Gram-matching\\transfer (Eq.~1)};
+\node[gbox, minimum width=2.0cm] (tr2) at (18.4,0.3) {Gram-matching\\transfer (Eq.~1)};
+\draw[->] (shared) -| (tr1);
+\draw[->] (shared) -| (tr2);
+
+% ---- gate ----
+\node[box, minimum width=2.6cm] (gate1) at (21.4,5) {Multi-candidate gate\\(baseline/gram/naive/\\combined), Step~5};
+\node[box, minimum width=2.6cm] (gate2) at (21.4,0.3) {Multi-candidate gate\\(baseline/gram/naive/\\combined), Step~5};
+\draw[->] (tr1) -- (gate1);
+\draw[->] (tr2) -- (gate2);
+
+% ---- final scores ----
+\node[box, minimum width=1.9cm] (out1) at (24.3,5) {Final scores\\$\hat{\mathbf{A}}^{(l)}_{\text{final}}$};
+\node[box, minimum width=1.9cm] (out2) at (24.3,0.3) {Final scores\\$\hat{\mathbf{A}}^{(l')}_{\text{final}}$};
+\draw[->] (gate1) -- (out1);
+\draw[->] (gate2) -- (out2);
+
+\end{tikzpicture}%
+}
+\caption{CLC-NMF pipeline for two layers $l,l'$ with entirely disjoint node populations (illustrative colours mark the two separate node sets). Only the $k\times k$ Gram matrix (orange path) ever crosses the layer boundary --- node-level information (blue/orange circles, left) never does, since no correspondence between the two node sets exists. The gate (Step~5) additionally admits a node-level \emph{naive} candidate, but only when layers happen to share a node set (\S\ref{subsec:framework}). Each output $\hat{\mathbf{A}}^{(l)}_{\text{final}}$ is layer $l$'s own full pairwise score matrix; link prediction happens entirely within that layer by ranking its held-out node pairs by this score against that same layer's held-out edges (\S\ref{subsec:protocol}). No inter-layer edge is ever predicted -- only the $k\times k$ geometry informs the ranking, never a specific cross-layer pair.}
 \label{fig:schematic}
-\end{figure}
+\end{figure*}
 
 \subsection{Theoretical Properties}
 \label{subsec:theory}
 
+The Gram-matching update of Eq.~\ref{eq:transfer} is a whitening-and-recolouring transform: the same operation used to align feature covariances between source and target domains in unsupervised domain adaptation~\cite{sun2016coral}, applied here to the $k\times k$ community-geometry matrix rather than to full feature covariances.
+
 \begin{proposition}[Gram-Matching Correctness]
 \label{prop:correctness}
-Let $\mathbf{M}=(\mathbf{G}^{(l)})^{-1/2}(\mathbf{G}^{(l)}_{\text{new}})^{1/2}$. Before the non-negativity projection, $(\mathbf{U}^{(l)}\mathbf{M})^\top(\mathbf{U}^{(l)}\mathbf{M})=\mathbf{G}^{(l)}_{\text{new}}$.
+Let
+\[
+\mathbf{M}=(\mathbf{G}^{(l)})^{-1/2}(\mathbf{G}^{(l)}_{\text{new}})^{1/2}.
+\]
+Before the non-negativity projection, $(\mathbf{U}^{(l)}\mathbf{M})^\top(\mathbf{U}^{(l)}\mathbf{M})=\mathbf{G}^{(l)}_{\text{new}}$.
 \end{proposition}
 \begin{proof}
-$(\mathbf{U}\mathbf{M})^\top(\mathbf{U}\mathbf{M})=\mathbf{M}^\top\mathbf{G}\mathbf{M}=(\mathbf{G}_{\text{new}})^{1/2}\mathbf{G}^{-1/2}\mathbf{G}\mathbf{G}^{-1/2}(\mathbf{G}_{\text{new}})^{1/2}=\mathbf{G}_{\text{new}}$. Well-defined for any $n_l$, since all factors are $k\times k$. $\hfill\square$
+\begin{align*}
+(\mathbf{U}\mathbf{M})^\top(\mathbf{U}\mathbf{M}) &= \mathbf{M}^\top\mathbf{G}\mathbf{M} \\
+&= (\mathbf{G}_{\text{new}})^{1/2}\mathbf{G}^{-1/2}\mathbf{G}\mathbf{G}^{-1/2}(\mathbf{G}_{\text{new}})^{1/2} \;=\; \mathbf{G}_{\text{new}}.
+\end{align*}
+Well-defined for any $n_l$, since all factors are $k\times k$. $\hfill\square$
 \end{proof}
+
+\begin{remark}[Post-Projection Distortion, Measured]
+\label{prop:projection-distortion}
+Proposition~\ref{prop:correctness} holds exactly only before the final non-negativity projection $\max(\cdot,0)$; the projection can in principle disturb the achieved Gram matrix from the target. We do not bound this analytically, but measure it directly: across all 19 EmailEU-Departments layers and 50 seeds ($n=950$ layer/seed transfers), the relative Frobenius distortion $\|\mathbf{U}_{\text{new}}^\top\mathbf{U}_{\text{new}}-\mathbf{G}^{(l)}_{\text{new}}\|_F/\|\mathbf{G}^{(l)}_{\text{new}}\|_F$ has mean $0.044$, median $0.041$, and maximum $0.160$; restricted to the subset where the gate actually selected the \emph{gram} candidate, the mean is $0.047$. The projection therefore perturbs the reproduced geometry by a few percent in practice, not zero, and the informal claims in this paper (e.g.\ in the abstract) refer to this measured, near-exact regime rather than to Proposition~\ref{prop:correctness}'s exact pre-projection statement.
+\end{remark}
 
 \begin{remark}[Recovery]
 \label{prop:recovery}
-At $\alpha=0$, $\mathbf{G}^{(l)}_{\text{new}}=\mathbf{G}^{(l)}$, so $\mathbf{M}=\mathbf{I}$ in Proposition~\ref{prop:correctness} and the gram candidate coincides with the untransferred baseline for every layer: $\alpha=0\Rightarrow\mathbf{U}^{(l)}_{\text{new}}=\mathbf{U}^{(l)}$, and the alignment permutation in Step~3 leaves $\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top$ unchanged regardless. This is an immediate consequence of Proposition~\ref{prop:correctness} rather than an independent result; we state it because we verify it empirically in \S\ref{subsec:alpha}, where it also serves as a check on the evaluation pipeline itself.
+At $\alpha=0$, $\mathbf{G}^{(l)}_{\text{new}}=\mathbf{G}^{(l)}$, so $\mathbf{M}=\mathbf{I}$ in Proposition~\ref{prop:correctness} and the gram candidate coincides with the untransferred baseline for every layer: $\alpha=0\Rightarrow\mathbf{U}^{(l)}_{\text{new}}=\mathbf{U}^{(l)}$, and the alignment permutation in Step~3 leaves $\mathbf{U}^{(l)}(\mathbf{U}^{(l)})^\top$ unchanged regardless. This is an immediate consequence of Proposition~\ref{prop:correctness} rather than an independent result; we include it because \S\ref{subsec:alpha} verifies it empirically, which also serves as a check on the evaluation pipeline itself.
 \end{remark}
 
 \begin{proposition}[Gate Consistency, under i.i.d.\ splitting]
@@ -202,19 +290,11 @@ At $\alpha=0$, $\mathbf{G}^{(l)}_{\text{new}}=\mathbf{G}^{(l)}$, so $\mathbf{M}=
 Assume validation and test edges are drawn i.i.d.\ from the same distribution, and let $\text{AUC}^\star(c)$ denote a candidate's population (expected) AUC. As the validation sample size grows, the gate's selection $\hat{c}=\arg\max_{c\in\mathcal{C}^{(l)}}\widehat{\text{AUC}}_{\text{val}}(c)$ converges to $\arg\max_{c\in\mathcal{C}^{(l)}}\text{AUC}^\star(c)$, whose population AUC is at least that of \emph{baseline} $\in\mathcal{C}^{(l)}$.
 \end{proposition}
 \begin{proof}[Proof sketch]
-For each fixed $c\in\mathcal{C}^{(l)}$, $\widehat{\text{AUC}}_{\text{val}}(c)\to\text{AUC}^\star(c)$ almost surely as the validation sample grows, so the empirical arg-max over the finite candidate set converges to the population arg-max. This is deliberately an \emph{asymptotic}, population-level statement, not a finite-sample guarantee: at any fixed, finite validation size, selecting the empirical arg-max is exactly the setting in which model-selection optimism (the ``winner's curse'') can occur -- a candidate whose true AUC is below baseline's can still be selected if it scores well on that particular validation draw, after which its realised test AUC reflects its true, lower value, not the validation estimate that won it selection. Widening the candidate set from two to four options increases the opportunities for this. We do not claim this away: the small, non-significant negative point estimates in \S\ref{subsec:main-hetero} and \S\ref{subsec:synth-hetero} (e.g.\ Twitch Ego12, $-0.020$) are the empirically observed trace of exactly this effect. The gate's protection against negative transfer in this paper is therefore empirical -- small and bounded in the results reported -- rather than a finite-sample theoretical guarantee. $\hfill\square$
-\end{proof}
-
-\begin{proposition}[Bounded Transfer Perturbation]
-\label{prop:bound}
-Before Gram-norm rescaling, $\|\mathbf{G}^{(l)}_{\text{new}}-\mathbf{G}^{(l)}\|_F=\alpha\|\mathbf{G}_{\text{shared}}-\mathbf{G}^{(l)}\|_F$. If $\|\mathbf{G}_{\text{shared}}-\mathbf{G}^{(l)}\|_F\leq\epsilon$, the transfer perturbs the target's community geometry by at most $\alpha\epsilon$.
-\end{proposition}
-\begin{proof}
-$\mathbf{G}^{(l)}_{\text{new}}-\mathbf{G}^{(l)}=\alpha(\mathbf{G}_{\text{shared}}-\mathbf{G}^{(l)})$; take Frobenius norms. $\hfill\square$
+For each fixed $c\in\mathcal{C}^{(l)}$, $\widehat{\text{AUC}}_{\text{val}}(c)\to\text{AUC}^\star(c)$ almost surely as the validation sample grows, so the empirical arg-max over the finite candidate set converges to the population arg-max. This is deliberately an \emph{asymptotic}, population-level statement, not a finite-sample guarantee: at any fixed, finite validation size, selecting the empirical arg-max is exactly the setting in which model-selection optimism (the ``winner's curse''~\cite{cawley2010overfitting}) can occur -- a candidate whose true AUC is below baseline's can still be selected if it scores well on that particular validation draw, after which its realised test AUC reflects its true, lower value, not the validation estimate that won it selection. Widening the candidate set from two to four options increases the opportunities for this. The small, non-significant negative point estimates in \S\ref{subsec:main-hetero} and \S\ref{subsec:synth-hetero} (e.g.\ Twitch Ego12, $-0.020$) are consistent with exactly this effect. The gate's protection against negative transfer in this paper is therefore empirical -- small and bounded in the results reported -- rather than a finite-sample theoretical guarantee. $\hfill\square$
 \end{proof}
 
 \begin{remark}[On the naive and combined candidates]
-Propositions~\ref{prop:correctness}--\ref{prop:bound} concern the gram candidate specifically, the only transfer mechanism available under heterogeneous node sets. The naive and combined candidates carry no comparable geometric guarantee; they are included in $\mathcal{C}^{(l)}$ precisely because, when node correspondence exists, they can outperform geometry-only transfer empirically (\S\ref{subsec:multiplex}), and the gate's role is to detect this from data rather than assume it.
+Proposition~\ref{prop:correctness} concerns the gram candidate specifically, the only transfer mechanism available under heterogeneous node sets. The naive and combined candidates carry no comparable geometric guarantee; they are included in $\mathcal{C}^{(l)}$ precisely because, when node correspondence exists, they can outperform geometry-only transfer empirically (\S\ref{subsec:multiplex}), and the gate's role is to detect this from data rather than assume it.
 \end{remark}
 
 \subsection{Algorithm and Complexity}
@@ -231,31 +311,28 @@ Beyond per-layer NMF, the coupling adds $\mathcal{O}(L(nk^2+k^3))$ for Gram extr
 \centering
 \caption{Benchmark suite. Heterogeneous datasets have no node correspondence across layers; multiplex datasets share a node set across layers and are evaluated separately, for contrast (\S\ref{subsec:multiplex}).}
 \label{tab:datasets}
-\small
-\begin{tabular}{lllr}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{0.9cm}p{2.0cm}p{1.3cm}@{}}
 \toprule
 \textbf{Dataset} & \textbf{Layers} & \textbf{Domain} & \textbf{Nodes/layer}\\
 \midrule
-\multicolumn{4}{l}{\emph{Real, heterogeneous (no node correspondence)}}\\
+\multicolumn{4}{@{}l}{\emph{Real, heterogeneous (no correspondence)}}\\
 EmailEU-Departments & 19 & Organizational email & 15--109\\
 TwitchEgo-Sample & 20 & Social ego-networks & 14--43\\
 \midrule
-\multicolumn{4}{l}{\emph{Synthetic, heterogeneous (planted communities)}}\\
-SBM-Hetero (6 conditions) & 4 each & Random/power-law $\times$ & 100--250\\
-& & mixed/dense/sparse & \\
+\multicolumn{4}{@{}l}{\emph{Synthetic, heterogeneous (planted)}}\\
+SBM-Hetero (6 cond.) & 4 each & Random/power-law $\times$ mixed/dense/sparse & 100--250\\
 \midrule
-\multicolumn{4}{l}{\emph{Real, multiplex (shared node set, for contrast)}}\\
-Vickers, CElegans, CKM, & 3--4 & Social/biological/ & 29--369\\
-Kapferer, London Transport & & transport & (same per dataset)\\
+\multicolumn{4}{@{}l}{\emph{Real, multiplex (shared nodes, contrast)}}\\
+Vickers, CElegans, CKM, Kapferer, London Transport & 3--4 & Social, biological, transport & 29--369\\
 \midrule
-\multicolumn{4}{l}{\emph{Synthetic, multiplex (for contrast)}}\\
-SBM-Homogeneous (6 conditions) & 4 each & Random/power-law $\times$ & 200 (same)\\
-& & mixed/dense/sparse & \\
+\multicolumn{4}{@{}l}{\emph{Synthetic, multiplex (contrast)}}\\
+SBM-Homogeneous (6 cond.) & 4 each & Random/power-law $\times$ mixed/dense/sparse & 200 (same)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-EmailEU-Departments treats each department's internal email subnetwork in the SNAP Email-Eu-core dataset~\cite{yin2017local} as one layer; every person belongs to exactly one department, so layers share no nodes. All 19 departments meeting a pre-existing, outcome-independent size filter ($\geq15$ nodes, $\geq30$ edges) are used---none are hand-selected. TwitchEgo-Sample treats individual users' friend circles from the SNAP Twitch ego-networks collection~\cite{rozemberczki2021twitch} as layers; we use the first 20 ego-network identifiers in numeric order (a purely positional, pre-specified selection), each an entirely disjoint node population by construction. The synthetic heterogeneous suite generates layers from a degree-corrected stochastic block model with $k=5$ planted communities, independently realised per layer over disjoint node populations of the stated sizes, crossing degree distribution (Poisson-like ``random'' vs.\ power-law, exponent 2.5) with density regime (two dense plus two sparse layers per ``mixed'' condition; all-dense; all-sparse). The multiplex datasets are the standard CoMuNe-lab benchmarks~\cite{dedomenico2015}, obtained from verified mirrors after the original host ceased serving automated requests (Appendix~\ref{app:provenance}); Drosophila is excluded as no verified mirror matching the original node/layer counts was found.
+EmailEU-Departments treats each department's internal email subnetwork in the SNAP Email-Eu-core dataset~\cite{yin2017local} as one layer; every person belongs to exactly one department, so layers share no nodes. All 19 departments meeting a pre-existing, outcome-independent size filter ($\geq15$ nodes, $\geq30$ edges) are used---none are hand-selected. TwitchEgo-Sample treats individual users' friend circles from the SNAP Twitch ego-networks collection~\cite{rozemberczki2021twitch} as layers; we use the first 20 ego-network identifiers in numeric order (a purely positional, pre-specified selection), each an entirely disjoint node population by construction. The synthetic heterogeneous suite generates layers from a degree-corrected stochastic block model with $k=5$ planted communities, independently realised per layer over disjoint node populations of the stated sizes, crossing degree distribution (Poisson-like ``random'' vs.\ power-law, exponent 2.5) with density regime (two dense plus two sparse layers per ``mixed'' condition; all-dense; all-sparse). The multiplex datasets are the standard CoMuNe-lab benchmarks~\cite{dedomenico2015}, obtained from verified mirrors after the original host ceased serving automated requests; Drosophila is excluded as no verified mirror matching the original node/layer counts was found.
 
 \subsection{Protocol}
 \label{subsec:protocol}
@@ -263,7 +340,7 @@ For each layer, edges are partitioned train$\to$validation$\to$test with no over
 
 Latent dimension $k$ is capped at $\min(6,\lfloor n_{\text{active}}/3\rfloor)$, where $n_{\text{active}}$ is the smallest layer's active (non-isolated) node count -- not an arbitrary rule: we found that fitting $k=6$ unconditionally to a 45-node, 46-edge layer forces $270$ free parameters onto $\sim$37 training edges, overfitting badly enough to push held-out AUC below chance. AUC itself is computed against negative pairs sampled only among nodes active somewhere in the full layer graph, since including permanently isolated nodes floods sparse layers with trivially-tied zero-score pairs that we found destabilise AUC under infinitesimal floating-point differences between otherwise-equivalent models. Significance is assessed by paired Wilcoxon signed-rank tests, corrected within each evidence family via Benjamini--Hochberg at $q<0.05$.
 
-We define three pre-specified test families, corrected independently since each answers a different question: (i) \emph{primary}, all real heterogeneous layers (EmailEU $\cup$ Twitch, 39 tests); (ii) \emph{secondary}, all synthetic heterogeneous layers (24 tests); (iii) \emph{contrast}, all multiplex layers, real and synthetic (48 tests).
+We define three pre-specified test families, corrected independently since each answers a different question: (i) \emph{primary}, all real heterogeneous layers (EmailEU $\cup$ Twitch, 39 tests); (ii) \emph{secondary}, all synthetic heterogeneous layers (24 tests); (iii) \emph{contrast}, all multiplex layers, real and synthetic (40 tests).
 
 \begin{table}[t]
 \centering
@@ -286,7 +363,7 @@ Correction & --- & Benjamini--Hochberg, $q<0.05$\\
 \end{tabular}
 \end{table}
 
-\paragraph{Baselines and reproducibility.} CN, Jaccard, and Adamic--Adar are local-overlap heuristics of increasing sophistication; Standard-NMF is the controlled counterpart of CLC-NMF (identical factorisation, no transfer), isolating the effect of transfer itself; NaiveAvg (\S\ref{subsec:multiplex}) ensures CLC-NMF is not the only method using inter-layer information. All experiments use Python 3.12, NumPy 2.1, SciPy 1.15, scikit-learn 1.6, with checksummed local dataset copies (Appendix~\ref{app:provenance}); code is available, anonymised for review, at \todo{wrap https://github.com/CipherEnigma/CLC-NMF through anonymous.4open.science before submission; use the real URL only at camera-ready}.
+\paragraph{Baselines and reproducibility.} CN, Jaccard, and Adamic--Adar are local-overlap heuristics of increasing sophistication; Standard-NMF is the controlled counterpart of CLC-NMF (identical factorisation, no transfer), isolating the effect of transfer itself; NaiveAvg (\S\ref{subsec:multiplex}) ensures CLC-NMF is not the only method using inter-layer information. All experiments use Python 3.12, NumPy 2.1, SciPy 1.15, scikit-learn 1.6, with checksummed local dataset copies; code is available, anonymised for review, at \url{https://anonymous.4open.science/r/CLC-NMF-CFD5}.
 
 \subsection{Main Results: Real Heterogeneous Multilayer Networks}
 \label{subsec:main-hetero}
@@ -358,12 +435,12 @@ CKM L1 (multiplex)      & 0.788 & 0.746$^{***}$ ($-0.043$) & 0.903$^{***}$ ($+0.
 
 Table~\ref{tab:ablation} isolates the gate's contribution on representative multiplex layers (chosen for having a clean, previously-unconditional comparison available). Unconditional Gram-matching transfer is a coin flip: it more than doubles AUC gain on a compatible layer (London L3) but \emph{significantly harms} incompatible layers (CElegans L1, CKM L1). The full gated method not only avoids this harm but, on CElegans L1 and CKM L1, \emph{recovers a large positive gain} by selecting the node-level candidate instead---this is only possible because the gate evaluates multiple candidates, not because it merely suppresses a bad one. On London L3, where geometry transfer is itself the best candidate, the gate retains 71\% of the unconditional gain. The gate is a primary contributor, not a secondary safeguard: without it, transfer significantly harms two of three representative layers.
 
-We additionally isolated the alignment step (Step 3) on EmailEU-Departments by comparing the reliability-weighted, no-gate variant with and without Hungarian alignment: mean gain is $+0.0109$ AUC in both cases, to five significant figures, because alignment resolves to the identity permutation for this dataset under our deterministic initialisation (\S\ref{subsec:framework}). We report this explicitly rather than omit an ablation result that turned out null: alignment provides a correctness guarantee that would matter under a different (e.g.\ randomised) NMF initialisation, but is not empirically load-bearing under the configuration used throughout this paper.
+We additionally isolated the alignment step (Step 3) on EmailEU-Departments by comparing the confidence-weighted, no-gate variant with and without Hungarian alignment: mean gain is $+0.0109$ AUC in both cases, to five significant figures, because alignment resolves to the identity permutation for this dataset under our deterministic initialisation (\S\ref{subsec:framework}). This ablation result turned out null: alignment provides a correctness guarantee that would matter under a different (e.g.\ randomised) NMF initialisation, but is not empirically load-bearing under the configuration used throughout this paper.
 
 \subsection{Sensitivity to the Coupling Coefficient}
 \label{subsec:alpha}
 
-Figure~\ref{fig:alpha} varies $\alpha\in[0,1]$ on EmailEU-Departments, averaged over all 19 departments and 50 seeds. At $\alpha=0$, mean gain is $+0.00003$---indistinguishable from zero, exactly as Proposition~\ref{prop:recovery} requires. Gain then increases smoothly and monotonically: $+0.007$ at $\alpha=0.1$, $+0.013$ at $\alpha=0.25$ (the default used throughout), $+0.019$ at $\alpha=0.5$, saturating near $+0.022$ by $\alpha=0.75$--$1.0$. The response is smooth and monotone rather than a step function, indicating the benefit is not an artefact of a particular $\alpha$ choice.
+Figure~\ref{fig:alpha} varies $\alpha\in[0,1]$ on EmailEU-Departments, averaged over all 19 departments and 50 seeds. At $\alpha=0$, mean gain is $+0.00003$---indistinguishable from zero, exactly as Remark~\ref{prop:recovery} requires. Gain then increases smoothly and monotonically: $+0.007$ at $\alpha=0.1$, $+0.013$ at $\alpha=0.25$ (the default used throughout), $+0.019$ at $\alpha=0.5$, saturating near $+0.022$ by $\alpha=0.75$--$1.0$. The response is smooth and monotone rather than a step function, indicating the benefit is not an artefact of a particular $\alpha$ choice.
 
 \begin{figure}[t]
 \centering
@@ -372,10 +449,10 @@ Figure~\ref{fig:alpha} varies $\alpha\in[0,1]$ on EmailEU-Departments, averaged 
 \label{fig:alpha}
 \end{figure}
 
-\subsection{Reliability Identifies Which Layers Benefit}
-\label{subsec:reliability-corr}
+\subsection{Confidence Identifies Which Layers Benefit}
+\label{subsec:confidence-corr}
 
-Correlating each EmailEU department's own reconstruction reliability $r^{(l)}$ against its realised $\Delta$AUC gives Pearson $r=-0.34$ ($p=0.16$, not significant) but Spearman $\rho=-0.51$ ($p=0.026$, significant): less reliable departments tend to gain more, though the relationship is monotone rather than linear. This replicates, on genuinely heterogeneous real data, the same direction of association found on multiplex networks in earlier iterations of this pipeline.
+Correlating each EmailEU department's own reconstruction confidence $c^{(l)}$ against its realised $\Delta$AUC gives Pearson $r=-0.34$ ($p=0.16$, not significant) and Spearman $\rho=-0.51$ ($p=0.026$, significant at $n=19$). We treat this as suggestive rather than settled evidence: the rank-based association clears significance while the linear one does not, consistent with a real but modest, monotone-not-linear relationship at this sample size, not a confirmed strong effect. This replicates, in direction only, an association found on multiplex networks in earlier iterations of this pipeline.
 
 \subsection{Synthetic Heterogeneous Suite: Characterising the Boundary}
 \label{subsec:synth-hetero}
@@ -390,23 +467,32 @@ Correlating each EmailEU department's own reconstruction reliability $r^{(l)}$ a
 \textbf{Condition} & \textbf{Significant} & \textbf{Mean gain}\\
 \midrule
 Random, mixed density   & 2/4 & $-0.002$\\
-Random, all dense       & 0/4 & $-0.001$\\
-Random, all sparse      & 0/4 & $+0.006$\\
-Power-law, mixed density & 1/4 & $-0.004$\\
-Power-law, all dense    & \textbf{4/4} & $+0.002$\\
-Power-law, all sparse   & 1/4 & $-0.012$\\
+Random, all dense       & 1/4 & $+0.0003$\\
+Random, all sparse      & 1/4 & $-0.019$\\
+Power-law, mixed density & 1/4 & $-0.005$\\
+Power-law, all dense    & \textbf{4/4} & $+0.003$\\
+Power-law, all sparse   & 0/4 & $-0.014$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:synth-hetero} is reported in full, including where the method does not help: 8 of 24 layers are significant, one (power-law sparse) significantly \emph{negative}, weaker and more mixed than the real-data result (\S\ref{subsec:main-hetero}). The cleanest condition, power-law with uniformly dense layers (4/4 significant), matches our explanation there: hub-driven structure gives NMF a stable backbone to reconstruct, making reliability genuinely informative, whereas purely random block structure leaves every layer equally uninformative regardless of density. That real EmailEU data is markedly cleaner than any synthetic condition suggests real organisational networks carry structural regularity (e.g.\ persistent hub identity) beyond what an independently-realised planted block model captures---a hypothesis we state explicitly rather than claim to have verified (\S\ref{sec:limitations}).
+Table~\ref{tab:synth-hetero} is reported in full, including where the method does not help: 9 of 24 layers are significant, one (Random, all sparse) significantly \emph{negative}, weaker and more mixed than the real-data result (\S\ref{subsec:main-hetero}). The cleanest condition, power-law with uniformly dense layers (4/4 significant), matches our explanation there: hub-driven structure gives NMF a stable backbone to reconstruct, making reconstruction confidence genuinely informative, whereas purely random block structure leaves every layer equally uninformative regardless of density. Sparse conditions are consistently negative on average regardless of degree distribution, suggesting the mechanism specifically needs enough edges to reconstruct a stable community shape, not merely a favourable degree distribution. That real EmailEU data is markedly cleaner than any synthetic condition suggests real organisational networks carry structural regularity (e.g.\ persistent hub identity) beyond what an independently-realised planted block model captures---a hypothesis we have not independently verified (\S\ref{sec:limitations}).
+
+\paragraph{Community separability.} To test whether transfer gain tracks how distinguishable the planted communities are, we swept the block model's mixing parameter (within-vs-between-community connection strength) from $0.05$ (highly separable) to $0.40$ (weakly separable) on a fixed power-law, uniform-density heterogeneous condition (15 seeds per setting). The result runs opposite to the naive expectation that more separable communities should transfer better: mean gain \emph{rises} with mixing, from $+0.0019$ at mixing $0.05$ to $+0.0064$ at mixing $0.40$ (Figure~\ref{fig:separability}). The explanation is headroom, not a contradiction of our central claim: mean baseline (Standard-NMF) AUC falls monotonically over the same range, from $0.862$ to $0.688$, as more separable communities are simply easier for plain NMF to reconstruct on its own, leaving less room for any transfer to add value. This headroom effect presumes edge density itself is sufficient for NMF to extract a stable community shape in the first place, as it is throughout this sweep (fixed at $0.12$); it does not extend to the sparse conditions in Table~\ref{tab:synth-hetero}, where insufficient edges undermine the source signal itself rather than merely making it easy to reconstruct, and a low baseline reflects unreliable structure rather than unclaimed headroom -- consistent with those conditions' negative, not positive, gains. This is a controlled version of the suggestive pattern noted on real data in \S\ref{subsec:confidence-corr} (lower-confidence layers tending to gain more): the mechanism's benefit is governed by how much a layer's own factorisation already captures, not by community separability directly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/separability_sweep.pdf}
+\caption{Baseline AUC (left) falls as communities become less separable (higher mixing); CLC-NMF's gain (right) rises over the same range -- gain tracks baseline headroom, not separability directly.}
+\label{fig:separability}
+\end{figure}
 
 \subsection{For Contrast: Multiplex Networks}
 \label{subsec:multiplex}
 
 \begin{table}[t]
 \centering
-\caption{Multiplex contrast family (48 tests, BH-corrected). NaiveAvg is a node-level candidate available only because these networks share a node set.}
+\caption{Multiplex contrast family (40 tests, BH-corrected). NaiveAvg is a node-level candidate available only because these networks share a node set.}
 \label{tab:multiplex}
 \small
 \begin{tabular}{lccc}
@@ -423,67 +509,40 @@ Synthetic (24 layers)& 24/24 & CLC-NMF & \\
 \end{tabular}
 \end{table}
 
-When layers share a node set, a naive node-level score blend exploits that correspondence directly and effectively: it alone outperforms Standard-NMF on 37 of 40 real-and-synthetic multiplex layers. This is expected, not a failing of geometry-only transfer -- the naive candidate uses information a heterogeneous-network method must forgo by design. CLC-NMF's gate detects this per layer (Table~\ref{tab:multiplex}), selecting naive or combined on most multiplex layers and recovering \textbf{39 of 48} significant improvements. The informative exception is London Transport: its tube/rail/DLR layers have near-path topology (average degree $\approx2$) where naive averaging is actively harmful (AUC as low as 0.536, below chance), and the gate correctly prefers geometry-only transfer, recovering a large, significant gain ($+0.096$, $p<0.001$) neither alternative achieves alone.
+When layers share a node set, a naive node-level score blend exploits that correspondence directly and effectively: it alone outperforms Standard-NMF on 39 of 40 real-and-synthetic multiplex layers. This is expected, not a failing of geometry-only transfer -- the naive candidate uses information a heterogeneous-network method must forgo by design. CLC-NMF's gate detects this per layer (Table~\ref{tab:multiplex}), selecting naive or combined on most multiplex layers and recovering \textbf{36 of 40} significant improvements. The informative exception is London Transport: its tube/rail/DLR layers have near-path topology (average degree $\approx2$) where naive averaging is actively harmful (AUC as low as 0.536, below chance), and the gate correctly prefers geometry-only transfer, recovering a large, significant gain ($+0.096$, $p<0.001$) neither alternative achieves alone.
 
 \subsection{Runtime}
 Measured against the current pipeline (previous overhead figures in early drafts of this work predate the multi-candidate gate and are superseded): overhead over Standard-NMF is $1.76\times$ (EmailEU, 19 layers), $2.06\times$ (CKM), and $3.25\times$ (Vickers, the smallest network, where fixed costs dominate). All absolute runtimes remain sub-second per layer; the method remains lightweight in absolute terms even though relative overhead is higher than a single-candidate gate would incur, since up to four candidates are now evaluated per layer instead of two.
 
+\subsection{Confirmatory Replication on Held-Out Seeds}
+\label{subsec:confirmatory}
+All results above use seeds $0$--$49$. As a genuine confirmatory check -- addressing the absence of held-out evaluation noted in \S\ref{sec:limitations} -- we re-ran EmailEU-Departments with the pipeline entirely frozen (no code, hyperparameter, or gate changes) on seeds $1000$--$1049$, never previously inspected. All 19 departments again show a positive gain (zero negative), 14 of 19 are individually significant after correction (compared to 12 of 19 originally), and the mean gain is $+0.014$ (compared to $+0.013$ originally). This single confirmatory run does not eliminate the broader concern about iterative development raised in \S\ref{sec:limitations} -- it covers one dataset, not the full pipeline history -- but the close replication on genuinely unseen seeds is evidence against the specific worry that the reported effect is a seed-selection artefact.
+
 % ============================================================
 \section{Limitations and Discussion}
 \label{sec:limitations}
-
-We state the following limitations directly rather than let a careful reader discover them unaided. \textbf{External validity rests on two real datasets:} EmailEU and Twitch span independent domains, but remain a small basis for a claim as broad as ``heterogeneous multilayer networks,'' and standard benchmarks combining multilayer, heterogeneous-node, non-trivial structure remain scarce~\cite{hmn2023}. The synthetic suite (\S\ref{subsec:synth-hetero}) does not substitute for this: it shows the \emph{mechanism} works when its structural precondition (genuine multi-community organisation) holds, not that this precondition holds broadly across real domains -- only real data speaks to the latter, making real-data coverage the most valuable next step. \textbf{There is no held-out confirmatory evaluation:} all reported numbers came from an iterative process -- the gate was revised after a naive baseline outperformed early versions, an AUC-destabilising evaluation bug (isolated nodes under floating-point perturbations) was found and fixed mid-study, and the heterogeneous-network emphasis itself followed from that process rather than preceding it. Every fix was verified with an explicit before/after check, but no data was held out and opened only once at the end; treat specific effect sizes as a starting estimate to reproduce, not a guarantee.
-
-\textbf{The domain-dependence explanation is a hypothesis, not a confirmed mechanism:} we attribute EmailEU's stronger results to genuine multi-community organisational structure absent from Twitch's triadic-closure-dominated ego-networks (\S\ref{subsec:main-hetero}); this is consistent with the evidence but not independently verified. \textbf{The validation gate applies an established selection principle, not a novel one} -- held-out selection among candidates is stacked generalisation~\cite{wolpert1992stacking,ghasemian2020stacking}; our contribution is the node-invariant geometric candidate and the empirical characterisation of when each candidate wins. \textbf{Effect sizes are modest} on the primary evidence (mean $+0.013$ AUC on EmailEU, up to $+0.052$) relative to the multiplex contrast (up to $+0.14$). \textbf{Small layers limit statistical power:} EmailEU's and Twitch's smallest layers (14--19 nodes) yield few held-out test edges per seed, so non-significant layers should be read as ``not distinguishable from zero at this sample size,'' not necessarily ``zero effect.''
-
+\textbf{External validity rests on two real datasets, a real constraint rather than a design choice:} standard benchmarks combining multilayer structure, heterogeneous node populations, and non-trivial community organisation remain scarce~\cite{hmn2023,liu2024motifs}. Within this constraint we compensate with scale (39 real layers across the two datasets, 50 seeds each, Benjamini--Hochberg corrected) and with a 24-layer synthetic suite with planted ground truth (\S\ref{subsec:synth-hetero}) that isolates \emph{when} the mechanism succeeds independent of either real dataset's idiosyncrasies. The synthetic suite does not substitute for real-domain coverage, however: it shows the mechanism works when its structural precondition (genuine multi-community organisation) holds, not that this precondition holds broadly across real domains -- only real data speaks to the latter, making broader real-data coverage the most valuable next step. \textbf{Most reported numbers came from an iterative development process, only partially checked against held-out confirmation:} the gate was revised after a naive baseline outperformed early versions, an AUC-destabilising evaluation bug (isolated nodes under floating-point perturbations) was found and fixed mid-study, a node-correspondence bug (inferred from matching layer sizes rather than dataset identity, which wrongly admitted the node-level candidate on four of six synthetic heterogeneous conditions) was found and fixed, and the heterogeneous-network emphasis itself followed from that process rather than preceding it. Every fix was verified with an explicit before/after check. A single confirmatory replication on genuinely unseen seeds (\S\ref{subsec:confirmatory}) closely reproduces the primary EmailEU result, but this covers one dataset, not the full pipeline history; treat specific effect sizes elsewhere as a starting estimate to reproduce, not a guarantee.
+\textbf{The domain-dependence explanation is a hypothesis, not a confirmed mechanism:} we attribute EmailEU's stronger results to genuine multi-community organisational structure absent from Twitch's triadic-closure-dominated ego-networks (\S\ref{subsec:main-hetero}); this is consistent with the evidence but not independently verified. \textbf{The validation gate applies an established selection principle, not a novel one} -- held-out selection among candidates is stacked generalisation~\cite{wolpert1992stacking,ghasemian2020stacking}; our contribution is the node-invariant geometric candidate and the empirical characterisation of when each candidate wins. \textbf{Effect sizes are modest} on the primary evidence (mean $+0.013$ AUC on EmailEU, up to $+0.052$) relative to the multiplex contrast (up to $+0.18$). \textbf{Small layers limit statistical power:} EmailEU's and Twitch's smallest layers (14--19 nodes) yield few held-out test edges per seed, so non-significant layers should be read as ``not distinguishable from zero at this sample size,'' not necessarily ``zero effect.''
 % ============================================================
-\section{Conclusion}
+\section{Conclusion and Future Directions}
 \label{sec:conclusion}
 
-We presented CLC-NMF for link prediction in heterogeneous multilayer networks, where layers have no shared node population and most existing cross-layer methods do not apply. Community geometry---a node-invariant Gram matrix---is transferred via a provably exact closed-form update, and a validation-gated selection mechanism chooses among candidate predictors per layer, including a node-level candidate only when node correspondence happens to exist. On two independent real heterogeneous multilayer networks, the method improves AUC on 33 of 39 layers with zero significant regressions; a synthetic suite with planted ground truth honestly characterises where the mechanism succeeds (multi-community, hub-driven structure) and where it does not (structure without genuine community organisation); and, for contrast, standard multiplex benchmarks show the gate correctly deferring to a simpler node-level method where one applies, while still recovering large gains where layers are structurally incompatible for it. Future work includes additional real heterogeneous-domain validation, held-out confirmatory evaluation of the current pipeline, and a learned (rather than reliability-heuristic) targeting signal.
+We presented CLC-NMF for link prediction in heterogeneous multilayer networks, where layers have no shared node population and most existing cross-layer methods do not apply. Community geometry, a node-invariant Gram matrix, is transferred via a closed-form update, provably exact before non-negativity projection and empirically near-exact after it, and a validation-gated selection mechanism chooses among candidate predictors per layer, including a node-level candidate only when node correspondence happens to exist. On two independent real heterogeneous multilayer networks, the method improves AUC on 33 of 39 layers with zero significant regressions; a synthetic suite with planted ground truth characterises where the mechanism succeeds (multi-community, hub-driven structure) and where it does not (structure without genuine community organisation); and, for contrast, standard multiplex benchmarks show the gate correctly deferring to a simpler node-level method where one applies, while still recovering large gains where layers are structurally incompatible for it.
 
-\section*{Acknowledgements}
-\todo{Add funding source and institution acknowledgements.}
+Three extensions follow directly from the limitations in \S\ref{sec:limitations}. The two heterogeneous networks studied here are both social/organisational, so testing on structurally different domains (e.g.\ interdependent infrastructure layers, biological heterogeneous networks) would clarify how far the domain-dependence explanation of \S\ref{subsec:main-hetero} generalises. The reconstruction-error confidence heuristic (\S\ref{subsec:framework}, Step~2) could be replaced with a learned targeting signal, trained to predict which layers actually benefit from transfer, sharpening the gate's candidate selection beyond what a fixed heuristic allows. And the current setting treats node correspondence as fully known and binary, present or absent, decided from dataset identity; relaxing this to \emph{partial} or \emph{probabilistic} correspondence, where only some nodes across layers are known to match, would extend the framework beyond the two regimes considered here. On the theoretical side, Proposition~\ref{prop:gate}'s asymptotic guarantee could potentially be tightened to a finite-sample bound, turning the gate's currently empirical protection against negative transfer (\S\ref{subsec:ablation}) into a provable one.
 
-\section*{Disclosure of Interests}
-The authors have no competing interests to declare that are relevant to the content of this article.
+% Acknowledgements intentionally omitted for the double-anonymous submission
+% (CODS-COMAD policy: funding sources and collaborators must not be named
+% anywhere in the submission). Restore at camera-ready:
+% \section*{Acknowledgements}
+% [funding source and institution acknowledgements go here]
 
-\appendix
-\section{Data Provenance}
-\label{app:provenance}
-The original CoMuNe-lab host (\texttt{manliodedomenico.com}) no longer serves automated requests. Multiplex benchmarks were obtained from verified mirrors (Figshare for Vickers, Kapferer, CElegans, CKM; Netzschleuder for London Transport) and checked against MD5 checksums before use. Drosophila\_Multiplex\_Genetic is excluded: no mirror matched the original 1198-node, 4-layer specification. EmailEU-Departments and TwitchEgo-Sample are built from SNAP's public releases; only the first 20 Twitch ego-networks by numeric identifier are used. All files, checksums, and parsing code are committed in the accompanying repository rather than fetched live.
+
+
 
 % ============================================================
-\begin{thebibliography}{99}
-
-\bibitem{kivela2014multilayer} M.~Kivel\"{a} et al. Multilayer networks. \emph{J. Complex Netw.} 2(3), 203--271 (2014).
-\bibitem{boccaletti2014structure} S.~Boccaletti et al. The structure and dynamics of multilayer networks. \emph{Phys. Rep.} 544(1), 1--122 (2014).
-\bibitem{coleman1957diffusion} J.~Coleman, E.~Katz, H.~Menzel. The Diffusion of an Innovation Among Physicians. \emph{Sociometry} 20, 253--270 (1957).
-\bibitem{vickers1981representing} M.~Vickers, S.~Chan. \emph{Representing Classroom Social Structure}. Victoria Institute of Secondary Education, Melbourne (1981).
-\bibitem{kapferer1972strategy} B.~Kapferer. \emph{Strategy and Transaction in an African Factory}. Manchester University Press (1972).
-\bibitem{liu2024motifs} Y.~Liu, J.~Zhou, A.~Zeng, Y.~Fan, Z.~Di. Motifs-based link prediction for heterogeneous multilayer networks. \emph{Chaos} 34(9), 093111 (2024).
-\bibitem{hmn2023} S.K.~Chatterjee, S.~Kundu. HMN: Generalization of Heterogeneous and Multi-layered Network. \emph{arXiv:2310.11534} (2023).
-\bibitem{libennowell2007} D.~Liben-Nowell, J.~Kleinberg. The link-prediction problem for social networks. \emph{J. Am. Soc. Inf. Sci. Technol.} 58(7), 1019--1031 (2007).
-\bibitem{adamic2003} L.~Adamic, E.~Adar. Friends and neighbors on the Web. \emph{Soc. Networks} 25(3), 211--230 (2003).
-\bibitem{lu2011link} L.~L\"{u}, T.~Zhou. Link prediction in complex networks: A survey. \emph{Physica A} 390(6), 1150--1170 (2011).
-\bibitem{kumar2020} A.~Kumar, S.S.~Singh, K.~Singh, B.~Biswas. Link prediction techniques, applications, and performance: A survey. \emph{Physica A} 553, 124289 (2020).
-\bibitem{lee1999learning} D.~Lee, H.~Seung. Learning the parts of objects by non-negative matrix factorization. \emph{Nature} 401, 788--791 (1999).
-\bibitem{cai2011graph} D.~Cai, X.~He, J.~Han, T.~Huang. Graph regularized nonnegative matrix factorization for data representation. \emph{IEEE TPAMI} 33(8), 1548--1560 (2011).
-\bibitem{shakibian2024} H.~Shakibian, N.M.~Charkari. Interlayer co-similarity matrices for link prediction in multiplex networks. \emph{Soc. Netw. Anal. Min.} 14, 121 (2024).
-\bibitem{tang2024} F.~Tang, C.~Li, C.~Wang, Y.~Yang, X.~Zhao. A comprehensive framework for link prediction in multiplex networks. \emph{Comput. Stat.} 39, 1--28 (2024).
-\bibitem{gallo2023multisage} L.~Gallo, V.~Latora, A.~Pulvirenti. MultiSAGE: a multiplex embedding algorithm for inter-layer link prediction. \emph{IEEE TNNLS} (2023).
-\bibitem{hu2008collaborative} Y.~Hu, Y.~Koren, C.~Volinsky. Collaborative filtering for implicit feedback datasets. \emph{Proc. IEEE ICDM}, 263--272 (2008).
-\bibitem{han2023trusted} Z.~Han, C.~Zhang, H.~Fu, J.T.~Zhou. Trusted multi-view classification with dynamic evidential fusion. \emph{IEEE TPAMI} 45(2), 2551--2566 (2023).
-\bibitem{wolpert1992stacking} D.~Wolpert. Stacked generalization. \emph{Neural Networks} 5(2), 241--259 (1992).
-\bibitem{ghasemian2020stacking} A.~Ghasemian, H.~Hosseinmardi, A.~Galstyan, E.M.~Airoldi, A.~Clauset. Stacking models for nearly optimal link prediction in complex networks. \emph{PNAS} 117(38), 23393--23400 (2020).
-\bibitem{wang2019characterizing} Z.~Wang, Z.~Dai, B.~P\'{o}czos, J.~Carbonell. Characterizing and avoiding negative transfer. \emph{Proc. IEEE/CVF CVPR}, 11293--11302 (2019).
-\bibitem{dann-gate2024} Z.~Wang et al. Overcoming Negative Transfer by Online Selection: Distant Domain Adaptation for Fault Diagnosis. \emph{arXiv:2405.17493} (2024).
-\bibitem{kuhn1955} H.~Kuhn. The Hungarian method for the assignment problem. \emph{Nav. Res. Logist. Q.} 2(1--2), 83--97 (1955).
-\bibitem{dedomenico2015} M.~De Domenico, M.A.~Porter, A.~Arenas. MuxViz: a tool for multilayer analysis and visualization of networks. \emph{J. Complex Netw.} 3(2), 159--176 (2015).
-\bibitem{yin2017local} H.~Yin, A.R.~Benson, J.~Leskovec, D.F.~Gleich. Local higher-order graph clustering. \emph{Proc. ACM SIGKDD}, 555--564 (2017).
-\bibitem{rozemberczki2021twitch} B.~Rozemberczki, R.~Sarkar. Twitch ego-nets. SNAP Datasets (2021).
-
-\end{thebibliography}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
 
 \end{document}
 

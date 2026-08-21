@@ -78,6 +78,25 @@ for _name, _cfg in SYNTHETIC_REGISTRY.items():
 for _name, _cfg in HETEROGENEOUS_SYNTHETIC_REGISTRY.items():
     DATASET_REGISTRY[_name] = _cfg
 
+# Datasets whose layers have NO real node correspondence, by construction --
+# each layer is an independently-realised, disjoint population. This must be
+# decided from dataset identity, not from comparing layer sizes: several
+# heterogeneous synthetic conditions (e.g. SBM-Hetero-Random-Dense) generate
+# every layer at the same size for experiment-design reasons, even though the
+# populations are entirely unrelated. Inferring correspondence from
+# `len(set(shapes)) == 1` therefore silently misclassifies those conditions
+# as corresponding, wrongly admitting the node-level naive/combined
+# candidates. See paper §3.2 Step 5 and the Limitations discussion.
+NO_CORRESPONDENCE_DATASETS = frozenset(
+    {"EmailEU-Departments", "TwitchEgo-Sample"} | set(HETEROGENEOUS_SYNTHETIC_REGISTRY.keys())
+)
+
+
+def has_node_correspondence(name):
+    """Whether dataset `name`'s layers share real node identity (multiplex,
+    same-population) vs. being disjoint by construction (heterogeneous)."""
+    return name not in NO_CORRESPONDENCE_DATASETS
+
 
 def load_dataset(name):
     """Loads dataset layers and layer names by name from registry."""

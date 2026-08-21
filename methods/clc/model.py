@@ -7,7 +7,7 @@ from methods.clc.gating import multi_candidate_gate, density_gate
 
 
 def fit_clc_nmf(train_layers, full_layers=None, val_edges=None, k=6, alpha=0.25, seed=42,
-                 gating_mode="validation"):
+                 gating_mode="validation", node_correspondence=None):
     """Fits CLC-NMF across a list of training graph adjacency matrices.
 
     Parameters
@@ -31,17 +31,27 @@ def fit_clc_nmf(train_layers, full_layers=None, val_edges=None, k=6, alpha=0.25,
         naive node-level blend weight.
     seed : int, default=42
         Random seed for NMF factorization.
+    node_correspondence : bool, optional
+        Whether layers genuinely share the same node identities (real
+        multiplex correspondence), decided by the caller from dataset
+        identity -- never inferred from matching array shapes, since several
+        heterogeneous synthetic conditions generate same-sized but entirely
+        disjoint populations, which shape-matching would misclassify as
+        corresponding. If left as None, falls back to shape-matching for
+        backward compatibility with callers that don't pass it explicitly
+        (safe only when every such caller's layers are known real multiplex
+        data, where shape and identity happen to coincide).
     gating_mode : str, default="validation"
         Gating strategy:
         - "validation": per layer, empirically selects the best-performing
           candidate on held-out validation AUC (Algorithm 1, generalised).
           Candidates are: no-transfer baseline, Gram-geometry transfer, and
-          -- only when every layer shares the same node-set size, i.e. node
-          correspondence is actually available -- a naive node-level score
-          blend and a combination of the two. When layers have heterogeneous
-          node sets, only the baseline and Gram-transfer candidates exist,
-          and the method reduces to the original node-correspondence-free
-          mechanism. Requires full_layers and val_edges.
+          -- only when `node_correspondence` is True -- a naive node-level
+          score blend and a combination of the two. When layers have
+          heterogeneous node sets, only the baseline and Gram-transfer
+          candidates exist, and the method reduces to the original
+          node-correspondence-free mechanism. Requires full_layers and
+          val_edges.
         - "reliability": ablation-only heuristic that transfers (Gram-only)
           whenever a layer's reliability is below the mean reliability,
           regardless of measured benefit (reproduces the paper's
@@ -86,10 +96,12 @@ def fit_clc_nmf(train_layers, full_layers=None, val_edges=None, k=6, alpha=0.25,
     Gn = [Ual[i].T @ Ual[i] / (dens[i] + 1e-10) for i in range(n_layers)]
     Gsh = sum(wi * G for wi, G in zip(w, Gn))
 
-    # Node correspondence is only meaningful (and the naive node-level
-    # candidate only computable) when every layer shares the same node-set
-    # size, i.e. a genuinely homogeneous multiplex network.
-    node_correspondence = len(set(t.shape[0] for t in trains)) == 1
+    # Node correspondence must come from dataset identity (passed in by the
+    # caller), not from matching shapes -- same-sized layers can still be
+    # entirely disjoint populations (see docstring). Shape-matching is kept
+    # only as a fallback for callers that don't pass this explicitly.
+    if node_correspondence is None:
+        node_correspondence = len(set(t.shape[0] for t in trains)) == 1
     if gating_mode == "validation" and node_correspondence:
         raw_scores = [U @ U.T for U in Us]
 
